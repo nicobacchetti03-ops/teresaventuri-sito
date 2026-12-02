@@ -6,17 +6,17 @@
 {% include "head.njk" %}
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/ui/cards.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/layout/layout.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/system.css?v={{ build.v }}">
+<link rel="stylesheet" href="/assets/ui/cards.css?v={{ build.v }}">
+<link rel="stylesheet" href="/assets/motion/motion.css?v={{ build.v }}">
+<link rel="stylesheet" href="/assets/layout/layout.css?v={{ build.v }}">
+<link rel="stylesheet" href="/assets/site.css?v={{ build.v }}">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-{% if isHome %}<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
-<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">{% endif %}
+{% if isHome %}<link rel="modulepreload" href="/assets/moments/moments.js?v={{ build.v }}">
+<link rel="modulepreload" href="/assets/moments/lib.js?v={{ build.v }}">
+<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js?v={{ build.v }}">
+<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js?v={{ build.v }}">{% endif %}
 {{ headExtra | safe }}
 </head>
 <body>
@@ -87,7 +87,7 @@
       </div>
       <div class="footer__legal">
         <div class="socials">{% if site.instagram %}<a href="{{ site.instagram }}" aria-label="Instagram">{{ ig() }}</a>{% endif %}{% if site.facebook %}<a href="{{ site.facebook }}" aria-label="Facebook">{{ fb() }}</a>{% endif %}<a href="{{ waBase }}" aria-label="WhatsApp">{{ wa() }}</a></div>
-        <span>&copy; {{ build.year }} {{ site.nome }}, {{ site.professione }}{% if site.partita_iva %} · P. IVA {{ site.partita_iva }}{% endif %}{% if site.sede_legale %} · Sede legale: {{ site.sede_legale }}{% endif %} · <a href="/privacy/">Privacy</a> · <a class="footer__private" href="/riservato/gift-card/" rel="nofollow"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Area riservata</a></span>
+        <span>&copy; {{ build.year }} {{ site.nome }}, {{ site.professione }}{% if site.partita_iva %} · P. IVA {{ site.partita_iva }}{% endif %}{% if site.sede_legale %} · Sede legale: {{ site.sede_legale }}{% endif %} · <a href="/privacy/">Privacy</a> · <a class="footer__private" href="/riservato/gift-card/" rel="nofollow"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Area riservata</a></span>
         {% if site.crediti_immagini %}<span class="credits">{{ site.crediti_immagini }}</span>{% endif %}
         {% if site.disclaimer %}<p class="footer__disclaimer">{{ site.disclaimer }}</p>{% endif %}
       </div>
@@ -104,9 +104,9 @@
   sedi: sedi
 } | json | safe }};
 TV.S = { {% for s in servizi %}{{ s | key | json | safe }}: [{{ s.nome | json | safe }}, {{ s.descrizione | json | safe }}, {{ (s.online == true) | json | safe }}, {{ s.immagine | img(600) | json | safe }}]{% if not loop.last %}, {% endif %}{% endfor %} };</script>
-<script type="module" src="/assets/site.js"></script>
-<script type="module" src="/assets/system.js"></script>
-<script type="module" src="/assets/motion/motion.js"></script>
-<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/site.js?v={{ build.v }}"></script>
+<script type="module" src="/assets/system.js?v={{ build.v }}"></script>
+<script type="module" src="/assets/motion/motion.js?v={{ build.v }}"></script>
+<script type="module" src="/assets/layout/layout.js?v={{ build.v }}"></script>
 </body>
 </html>

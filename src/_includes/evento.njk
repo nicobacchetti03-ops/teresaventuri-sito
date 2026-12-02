@@ -11,9 +11,9 @@
 {% set ogImage = (locandina | ogimg) if locandina else '' %}
 {% set ogAlt = locandina_alt %}
 {% include "head.njk" %}
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/system.css?v={{ build.v }}">
+<link rel="stylesheet" href="/assets/motion/motion.css?v={{ build.v }}">
+<link rel="stylesheet" href="/assets/site.css?v={{ build.v }}">
 <style>
 :root { --p-bg:#f7f1e8; --p-surface:#efe5d4; --p-ink:#2b1d17; --p-muted:#6e6157; --p-accent:#8f5606; --p-accent-ink:#f7f1e8; --p-action:#8f5606; --p-action-ink:#f7f1e8;
   --p-inv-bg:#2b1d17; --p-inv-ink:#f7f1e8; --font-display:"Instrument Serif",Georgia,serif; --font-text:"Instrument Sans",system-ui,sans-serif; --gold:#f5af00; }
