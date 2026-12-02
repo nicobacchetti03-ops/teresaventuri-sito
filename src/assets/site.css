@@ -377,3 +377,7 @@
   .gc-form .field--consent input { width: 24px; height: 24px; margin: 0; accent-color: var(--p-accent); }
   .gc-form .field--consent .field__error { grid-column: 1 / -1; }
   .gc-form > .field { align-self: start; }
+  /* area riservata: codice + pulsante */
+  .gc-code { display: flex; gap: var(--s-2); }
+  .gc-code input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+  .gc-code .btn { flex: none; }

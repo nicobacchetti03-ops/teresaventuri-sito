@@ -77,6 +77,14 @@ function prefill(topic, place, message) {
 // gift card: live PREVIEW on a canvas (watermarked, no code); the request goes to Teresa, who issues the real one after payment
 (() => {
   const form = document.querySelector('[data-gift]'); if (!form) return;
+  const ISSUE = form.dataset.mode === 'issue';
+  const newCode = () => 'TV-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('').replace(/(.{3})/, '$1-');
+  const itDate = v => { const m = String(v || '').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+  if (ISSUE) {
+    const iso = d => d.toISOString().slice(0, 10), today = new Date(), until = new Date(today); until.setFullYear(until.getFullYear() + 1);
+    form.querySelector('#g-code').value = newCode(); form.querySelector('#g-issued').value = iso(today); form.querySelector('#g-until').value = iso(until);
+    form.querySelector('[data-new-code]').addEventListener('click', () => { form.querySelector('#g-code').value = newCode(); draw(); });
+  }
   const cv = document.querySelector('.gc-canvas'), ctx = cv.getContext('2d');
   const W = 1600, H = 900, SC = 2; cv.width = W * SC; cv.height = H * SC; ctx.scale(SC, SC);
   const T = {
@@ -143,6 +151,13 @@ function prefill(topic, place, message) {
     const bx = 1110, by = 640, bw = 400, bh = 168;
     ctx.fillStyle = t.bg; ctx.globalAlpha = .82; ctx.fillRect(bx, by, bw, bh); ctx.globalAlpha = 1; ctx.strokeStyle = t.gold; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
     ctx.fillStyle = t.soft; ctx.font = sans(13, 500); spaced('CODICE', bx + 28, by + 40, 3);
+    if (ISSUE) {
+      ctx.fillStyle = t.ink; ctx.font = serif(40); ctx.fillText(d.codice || '', bx + 28, by + 86);
+      ctx.fillStyle = t.soft; ctx.font = sans(15);
+      ctx.fillText('Emessa il ' + itDate(d.emissione) + ' · valida fino al ' + itDate(d.scadenza), bx + 28, by + 120);
+      ctx.fillText('Prenota al ' + TV.tel, bx + 28, by + 145);
+      return;
+    }
     ctx.fillStyle = t.accent; ctx.font = serif(30, true); ctx.fillText('dopo il pagamento', bx + 28, by + 84);
     ctx.fillStyle = t.soft; ctx.font = sans(15);
     ctx.fillText('Anteprima senza valore', bx + 28, by + 120);
@@ -160,6 +175,16 @@ function prefill(topic, place, message) {
   cv.addEventListener('contextmenu', e => e.preventDefault());
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (ISSUE) {
+      const to = form.querySelector('#g-to'), err = form.querySelector('#g-to-err'), bad = !to.value.trim(); err.hidden = !bad; to.setAttribute('aria-invalid', String(bad)); if (bad) { to.focus(); return; }
+      draw(); const d = Object.fromEntries(new FormData(form));
+      cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `gift-card-${d.codice}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+      let logged = false;
+      if (form.dataset.endpoint) { try { const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ _subject: `Gift card emessa ${d.codice}`, codice: d.codice, valida_per: d.regalo, destinatario: d.destinatario, da_parte_di: d.mittente || '', acquistata_da: d.richiedente || '', emessa_il: itDate(d.emissione), valida_fino_al: itDate(d.scadenza), tema: d.tema }) }); logged = r.ok; } catch (x) {} }
+      done.querySelector('[data-gift-text]').textContent = `Gift card ${d.codice} per ${d.destinatario} scaricata. ` + (logged ? 'Ti è arrivata anche un\'email di registro con tutti i dati.' : 'Attenzione: il registro via email non è partito, annota il codice.') + ' Per la prossima premi «Nuovo codice».';
+      done.hidden = false; return;
+    }
     let ok = true;
     [['#g-to', el => el.value.trim().length > 0], ['#g-mail', el => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())],
      ['#g-buyer', el => el.value.trim().length > 0], ['#g-contact', el => el.value.trim().length >= 6], ['#g-ok', el => el.checked]].forEach(([sel, test]) => {

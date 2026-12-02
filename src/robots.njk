@@ -4,5 +4,6 @@ eleventyExcludeFromCollections: true
 ---
 User-agent: *
 {% if build.index %}Allow: /
+Disallow: /riservato/
 
 Sitemap: {{ site.dominio }}/sitemap.xml{% else %}Disallow: /{% endif %}

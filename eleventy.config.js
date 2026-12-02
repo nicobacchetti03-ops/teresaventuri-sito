@@ -99,6 +99,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addGlobalData("build", () => ({
     index: process.env.SITE_INDEX === "1",
+    riservato: process.env.RISERVATO === "1",
     year: new Date().getFullYear(),
   }));
 
