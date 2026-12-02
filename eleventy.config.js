@@ -5,6 +5,7 @@ import path from "node:path";
 const MEDIA_DIR = "src/media";
 const WIDTHS = [600, 900, 1200, 1800, 2400];
 const IMG = new Map(); // "/media/x.jpg" -> [{width,height,url}] ascending
+const OG = new Map(); // "/media/x.jpg" -> {width,height,url} (jpeg for link previews)
 
 async function processMedia() {
   if (!fs.existsSync(MEDIA_DIR)) return;
@@ -17,6 +18,9 @@ async function processMedia() {
       sharpWebpOptions: { quality: 80 },
     });
     IMG.set("/media/" + f.split(path.sep).join("/"), meta.webp);
+    // JPEG copy for link previews (WhatsApp, Facebook): widest 1200 px
+    const og = await Image(src, { widths: [1200], formats: ["jpeg"], outputDir: "_site/img/", urlPath: "/img/", sharpJpegOptions: { quality: 82, mozjpeg: true } });
+    OG.set("/media/" + f.split(path.sep).join("/"), og.jpeg[0]);
   }));
 }
 
@@ -51,7 +55,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", processMedia);
 
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/logo.svg": "logo.svg", "src/share.jpg": "share.jpg", "src/_headers": "_headers", "src/_redirects": "_redirects" });
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/logo.svg": "logo.svg", "src/icons": "icons", "src/share.jpg": "share.jpg", "src/share-gift-card.jpg": "share-gift-card.jpg", "src/_headers": "_headers", "src/_redirects": "_redirects" });
   eleventyConfig.addWatchTarget("src/assets/");
   eleventyConfig.addWatchTarget("src/media/");
 
@@ -63,6 +67,7 @@ export default function (eleventyConfig) {
     return list.find((x) => x.width >= w) || list[list.length - 1];
   };
   eleventyConfig.addFilter("img", (p, w) => (pick(p, w) || { url: p }).url);
+  eleventyConfig.addFilter("ogimg", (p) => { let k = String(p || ""); try { k = decodeURI(k); } catch {} return (OG.get(k) || {}).url || ""; });
   eleventyConfig.addFilter("imgw", (p) => (pick(p, 99999) || {}).width || "");
   eleventyConfig.addFilter("imgh", (p) => (pick(p, 99999) || {}).height || "");
 

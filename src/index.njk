@@ -8,6 +8,7 @@ showBanner: true
 {%- set waAsk = 'https://wa.me/' + site.whatsapp + '?text=' -%}
   <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
     <picture class="hero__bg">
+      <source media="(max-width: 600px)" srcset="{{ home.hero.immagine | img(900) }}">
       <source media="(max-width: 1023px)" srcset="{{ home.hero.immagine | img(1200) }}">
       <img src="{{ home.hero.immagine | img(2400) }}" alt="{{ home.hero.alt }}" style="--ly-pos: 70% 50%; --ly-pos-phone: 78% 50%" fetchpriority="high">
     </picture>
@@ -95,7 +96,7 @@ showBanner: true
           <div class="section-head"><h2 id="chi-h">{{ home.chi_sono.titolo }}</h2></div>
           {% for p in home.chi_sono.paragrafi %}<p>{{ p }}</p>
           {% endfor %}
-          {% if home.chi_sono.frase %}<p class="mo-wh__text" data-moment="word-highlight">{{ home.chi_sono.frase }}</p>{% endif %}
+          {% if home.chi_sono.frase %}<p class="mo-wh__text" role="note" data-moment="word-highlight">{{ home.chi_sono.frase }}</p>{% endif %}
           <p class="sign-name">{{ site.nome }}</p>
         </div>
         {% if home.chi_sono.ritratto %}

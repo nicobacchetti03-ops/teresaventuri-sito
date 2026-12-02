@@ -179,7 +179,7 @@ if (pc) {
   const steps = [...pc.querySelectorAll('.mo-pc__step')], dots = [...pc.querySelectorAll('.pc-dots i')];
   let cur = -1;
   const open = (st) => { const n = steps.indexOf(st); if (n === cur) return; cur = n;
-    steps.forEach((x, k) => { const on = k === n; x.classList.toggle('is-open', on); x.setAttribute('aria-expanded', String(on)); });
+    steps.forEach((x, k) => { const on = k === n; x.classList.toggle('is-open', on); (x.querySelector('h3') || x).setAttribute('aria-expanded', String(on)); });
     dots.forEach((d, k) => d.classList.toggle('is-on', k <= n)); };
   const range = () => { const r = pc.getBoundingClientRect(); return { top: r.top + scrollY, len: Math.max(1, pc.offsetHeight - innerHeight) }; };
   let ticking = false;
@@ -195,7 +195,7 @@ if (pc) {
   });
   const set = () => {
     const tap = mq.matches; pc.classList.toggle('pc-tap', tap); pc.classList.toggle('pc-scroll', tap && !rm.matches);
-    steps.forEach(st => { if (tap) { st.tabIndex = 0; st.setAttribute('role', 'button'); } else { st.removeAttribute('tabindex'); st.removeAttribute('role'); st.removeAttribute('aria-expanded'); } });
+    steps.forEach(st => { const h = st.querySelector('h3') || st; st.removeAttribute('role'); if (tap) { h.tabIndex = 0; h.setAttribute('role', 'button'); } else { h.removeAttribute('tabindex'); h.removeAttribute('role'); h.removeAttribute('aria-expanded'); } });
     cur = -1; if (tap) { open(steps[0]); onScroll(); }
   };
   addEventListener('scroll', onScroll, { passive: true });

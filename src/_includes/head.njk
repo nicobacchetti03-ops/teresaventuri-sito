@@ -6,12 +6,19 @@
 <link rel="canonical" href="{{ site.dominio }}{{ page.url | replace('index.html','') | replace('404.html','') }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="{{ site.nome }}, {{ site.professione }}">
 <meta property="og:title" content="{{ ogTitle or (site.nome + ', ' + site.professione) }}">
 <meta property="og:description" content="{{ pageDescription or site.seo_descrizione }}">
 <meta property="og:url" content="{{ site.dominio }}{{ page.url | replace('index.html','') | replace('404.html','') }}">
 <meta property="og:image" content="{{ site.dominio }}{{ ogImage or '/share.jpg' }}">
+<meta property="og:image:alt" content="{{ ogAlt or (site.nome + ', ' + site.professione) }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#f7f1e8">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Cloudflare Web Analytics: statistiche anonime, senza cookie -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b1da5edba11e4d7d8a655f7c5a643a84"}'></script>

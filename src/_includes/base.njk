@@ -81,9 +81,9 @@
           <a class="nav__logo" href="{{ '#top' if isHome else '/' }}"><img src="/logo.svg" alt="" width="48" height="48">{{ site.nome }}</a>
           <p class="footer__lede">{{ site.footer_descrizione }}</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Servizi</h3><ul><li><a href="{{ h }}#servizi">Trattamenti olistici</a></li><li><a href="{{ h }}#servizi">Consulenze astrologiche</a></li><li><a href="/gift-card/">Gift card</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Informazioni</h3><ul><li><a href="{{ h }}#percorso">Percorso</a></li><li><a href="{{ h }}#domande">Domande</a></li><li><a href="{{ h }}#sedi">Sedi</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contatti</h3><ul><li><a href="{{ waBase }}">WhatsApp</a></li><li><a href="tel:+{{ site.whatsapp }}">{{ site.telefono }}</a></li>{% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}</ul></div>
+        <div class="span-2 start-7 footer__col"><h2>Servizi</h2><ul><li><a href="{{ h }}#servizi">Trattamenti olistici</a></li><li><a href="{{ h }}#servizi">Consulenze astrologiche</a></li><li><a href="/gift-card/">Gift card</a></li></ul></div>
+        <div class="span-2 footer__col"><h2>Informazioni</h2><ul><li><a href="{{ h }}#percorso">Percorso</a></li><li><a href="{{ h }}#domande">Domande</a></li><li><a href="{{ h }}#sedi">Sedi</a></li></ul></div>
+        <div class="span-2 footer__col"><h2>Contatti</h2><ul><li><a href="{{ waBase }}">WhatsApp</a></li><li><a href="tel:+{{ site.whatsapp }}">{{ site.telefono }}</a></li>{% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}</ul></div>
       </div>
       <div class="footer__legal">
         <div class="socials">{% if site.instagram %}<a href="{{ site.instagram }}" aria-label="Instagram">{{ ig() }}</a>{% endif %}{% if site.facebook %}<a href="{{ site.facebook }}" aria-label="Facebook">{{ fb() }}</a>{% endif %}<a href="{{ waBase }}" aria-label="WhatsApp">{{ wa() }}</a></div>

@@ -1,0 +1,128 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Vai al contenuto" [ref=e4]:
+        - /url: "#top"
+      - link "Teresa Venturi" [ref=e5]:
+        - /url: /
+      - navigation "Principale" [ref=e6]:
+        - link "Servizi" [ref=e8]:
+          - /url: /#servizi
+        - link "Chi sono" [ref=e12]:
+          - /url: /#chi-sono
+        - link "Eventi" [ref=e14]:
+          - /url: /#eventi
+        - link "Gift card" [ref=e16]:
+          - /url: /gift-card/
+        - link "FAQ" [ref=e18]:
+          - /url: /#domande
+        - link "Sedi" [ref=e20]:
+          - /url: /#sedi
+      - link "Chiedi informazioni" [ref=e22] [cursor=pointer]:
+        - /url: /#contatti
+  - main [ref=e23]:
+    - region "Regala una gift card" [ref=e24]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - heading "Regala una gift card" [level=1] [ref=e27]
+          - paragraph [ref=e28]: "Scegli il trattamento o la consulenza, scrivi a chi è dedicata e guarda il voucher prendere forma. Poi lo invii a me: ti confermo i dettagli e lo spedisco all'indirizzo email indicato."
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - group "Tema del voucher" [ref=e31]:
+              - generic [ref=e33] [cursor=pointer]:
+                - radio "Classico" [checked]
+                - text: Classico
+              - generic [ref=e35] [cursor=pointer]:
+                - radio "Natale"
+                - text: Natale
+              - generic [ref=e37] [cursor=pointer]:
+                - radio "Compleanno"
+                - text: Compleanno
+            - generic [ref=e39]:
+              - generic [ref=e40]: Cosa regali
+              - combobox "Cosa regali" [ref=e41]:
+                - option "A scelta di chi la riceve"
+                - option "Consulenza Naturopatica"
+                - option "Consulenza Fiori di Bach"
+                - option "Riflessologia plantare"
+                - option "Tecnica Metamorfica"
+                - option "Le 152 manovre del massaggio Ayurvedico" [selected]
+                - option "Massaggio del Kerala"
+                - option "Tema Natale"
+                - option "Transiti"
+                - option "Sinastria"
+                - option "Rivoluzione Solare"
+            - generic [ref=e42]:
+              - generic [ref=e43]:
+                - generic [ref=e44]: Nome di chi la riceve
+                - textbox "Nome di chi la riceve" [ref=e45]: Anna
+                - text: "!"
+              - generic [ref=e46]:
+                - generic [ref=e47]: Da parte di (facoltativo)
+                - textbox "Da parte di (facoltativo)" [ref=e48]: Marco
+            - generic [ref=e49]:
+              - generic [ref=e50]: Messaggio (facoltativo)
+              - textbox "Messaggio (facoltativo)" [ref=e51]
+              - paragraph [ref=e52]: 0/160
+            - generic [ref=e53]:
+              - generic [ref=e54]: Email a cui inviare la gift card
+              - textbox "Email a cui inviare la gift card" [active] [ref=e55]: anna@example.com
+              - text: "!"
+            - button "Crea la gift card" [ref=e57] [cursor=pointer]
+          - generic [ref=e58]:
+            - img "Anteprima della gift card" [ref=e59]
+            - paragraph [ref=e60]:
+              - text: Anteprima. La gift card è valida solo dopo la conferma di Teresa.
+              - link "Leggi le condizioni" [ref=e61]:
+                - /url: "#condizioni"
+          - group [ref=e62]:
+            - generic "Condizioni della gift card +" [ref=e63] [cursor=pointer]
+  - contentinfo "Piè di pagina" [ref=e64]:
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - link "Teresa Venturi" [ref=e69]:
+            - /url: /
+          - paragraph [ref=e70]: Naturopata. Consulenze astrologiche e trattamenti olistici.
+        - generic [ref=e71]:
+          - heading "Servizi" [level=3] [ref=e72]
+          - list [ref=e73]:
+            - listitem [ref=e74]:
+              - link "Trattamenti olistici" [ref=e75]:
+                - /url: /#servizi
+            - listitem [ref=e76]:
+              - link "Consulenze astrologiche" [ref=e77]:
+                - /url: /#servizi
+            - listitem [ref=e78]:
+              - link "Gift card" [ref=e79]:
+                - /url: /gift-card/
+        - generic [ref=e80]:
+          - heading "Informazioni" [level=3] [ref=e81]
+          - list [ref=e82]:
+            - listitem [ref=e83]:
+              - link "Percorso" [ref=e84]:
+                - /url: /#percorso
+            - listitem [ref=e85]:
+              - link "Domande" [ref=e86]:
+                - /url: /#domande
+            - listitem [ref=e87]:
+              - link "Sedi" [ref=e88]:
+                - /url: /#sedi
+        - generic [ref=e89]:
+          - heading "Contatti" [level=3] [ref=e90]
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - link "WhatsApp" [ref=e93]:
+                - /url: https://wa.me/393297923353
+            - listitem [ref=e94]:
+              - link "329 792 3353" [ref=e95]:
+                - /url: tel:+393297923353
+      - generic [ref=e96]:
+        - link "WhatsApp" [ref=e98]:
+          - /url: https://wa.me/393297923353
+        - generic [ref=e101]:
+          - text: "© 2026 Teresa Venturi, naturopata · P. IVA IT04600090981 · Sede legale: Via Umberto Primo 5, 25087 Salò (BS) ·"
+          - link "Privacy" [ref=e102]:
+            - /url: /privacy/
+        - generic [ref=e103]: Immagini realizzate con intelligenza artificiale
+        - paragraph [ref=e104]: Le consulenze naturopatiche non costituiscono atto medico, non sostituiscono il parere del medico e non includono diagnosi o prescrizioni terapeutiche. Professionista ai sensi della L. 4/2013.

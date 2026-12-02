@@ -8,7 +8,8 @@
 {% set pageTitle = titolo + (' · ' + serie if serie else '') + ' · Teresa Venturi' %}
 {% set pageDescription = titolo + (', ciclo «' + serie + '»' if serie else '') + ', con ' + presenta + '. ' + giorno + (', ore ' + ora if not orario else '') + ', ' + citta + '. ' + (ingresso or '') %}
 {% set ogTitle = titolo %}
-{% set ogImage = (locandina | img(1200)) if locandina else '' %}
+{% set ogImage = (locandina | ogimg) if locandina else '' %}
+{% set ogAlt = locandina_alt %}
 {% include "head.njk" %}
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
