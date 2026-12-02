@@ -3,22 +3,55 @@ layout: pagina.njk
 permalink: /privacy.html
 titolo: Informativa privacy
 pageTitle: "Informativa privacy: Teresa Venturi, naturopata"
-pageDescription: "Come vengono trattati i dati inviati con il modulo di contatto del sito di Teresa Venturi."
+pageDescription: "Come vengono trattati i dati personali raccolti dal sito di Teresa Venturi, naturopata: modulo di contatto, gift card, cookie."
 ---
-Questa pagina spiega come vengono trattati i dati che invii con il modulo di contatto del sito.
+*Ultimo aggiornamento: dicembre 2026*
+
+Questa informativa spiega, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR), come vengono trattati i dati personali di chi visita il sito teresaventuri.it, usa il modulo di contatto o richiede una gift card.
 
 ## Titolare del trattamento
 
-Teresa Venturi, naturopata. P. IVA IT04600090981. Sede legale: Via Umberto Primo 5, 25087 Salò (BS).
+Teresa Venturi, naturopata. Sede legale: Via Umberto Primo 5, 25087 Salò (BS). P. IVA IT04600090981.
+Per qualsiasi richiesta sulla privacy: telefono e WhatsApp 329 792 3353, email **[da inserire]**.
 
-## Quali dati e perché
+## Quali dati raccogliamo
 
-Nome, indirizzo email, il servizio che ti interessa, la sede preferita e il messaggio. Servono solo a rispondere alla tua richiesta di informazioni.
+- **Modulo di contatto:** nome, indirizzo email, servizio di interesse, sede preferita e il testo del messaggio.
+- **Richiesta di gift card:** nome di chi regala, nome del destinatario, eventuale messaggio di dedica, indirizzo email a cui inviare la gift card e servizio scelto. La richiesta viene inviata tramite WhatsApp dal tuo telefono.
+- **Messaggi WhatsApp e telefonate:** i dati che scegli di comunicare scrivendo o chiamando.
+- **Dati di navigazione:** come ogni sito, il server registra in modo automatico dati tecnici (ad esempio l'indirizzo IP, il browser, l'orario della visita) per garantire la sicurezza e il funzionamento del sito.
+
+Ti chiediamo di **non inserire nel modulo informazioni sulla tua salute**: ne parleremo, se serve, durante il primo incontro.
+
+## Perché li trattiamo e su quale base
+
+- **Rispondere alle tue richieste** di informazioni e fissare un appuntamento: misure precontrattuali richieste da te (art. 6.1.b GDPR).
+- **Preparare e inviare la gift card** richiesta: misure precontrattuali e contrattuali (art. 6.1.b GDPR).
+- **Adempiere agli obblighi fiscali e contabili** se nasce un rapporto professionale: obbligo di legge (art. 6.1.c GDPR).
+- **Sicurezza e funzionamento del sito** (dati di navigazione): legittimo interesse del titolare (art. 6.1.f GDPR).
+
+I dati non vengono usati per newsletter, pubblicità o profilazione e non vengono venduti né ceduti a terzi.
+
+## Chi tratta i dati per nostro conto
+
+Per far funzionare il sito ci appoggiamo ad alcuni fornitori, che trattano i dati solo per il servizio richiesto:
+
+- **Cloudflare, Inc.** (ospitalità e sicurezza del sito). Cloudflare aderisce all'EU-U.S. Data Privacy Framework.
+- **Formspree, Inc.** (ricezione dei messaggi inviati con il modulo di contatto e inoltro via email). I dati possono essere trattati negli Stati Uniti, con le garanzie previste dagli articoli 44 e seguenti del GDPR.
+- **WhatsApp (Meta Platforms Ireland Ltd.)**, solo se scegli di scriverci su WhatsApp, secondo l'informativa di WhatsApp.
 
 ## Per quanto tempo
 
-I dati sono conservati per il tempo necessario a rispondere e a gestire l'eventuale appuntamento, poi cancellati.
+- Le richieste di informazioni che non diventano un appuntamento vengono cancellate entro **12 mesi** dall'ultimo contatto.
+- I dati delle gift card vengono conservati fino alla scadenza della gift card e, se c'è un pagamento, per il tempo richiesto dalle norme fiscali (10 anni).
+- I dati di navigazione vengono conservati dai fornitori per il tempo necessario alla sicurezza del servizio.
+
+## Cookie
+
+Il sito **non usa cookie di profilazione né strumenti di statistica che tracciano i visitatori**. I caratteri tipografici sono ospitati sul sito stesso e i collegamenti a Google Maps aprono il sito di Google solo se ci clicchi. Per questo non è presente un banner dei cookie.
 
 ## I tuoi diritti
 
-Puoi chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati scrivendo su WhatsApp al 329 792 3353.
+In ogni momento puoi chiedere di **accedere** ai tuoi dati, **correggerli**, **cancellarli**, **limitarne** il trattamento, **opporti** al trattamento o riceverli in un formato leggibile (**portabilità**), scrivendo ai contatti indicati sopra. Hai anche il diritto di presentare **reclamo al Garante per la protezione dei dati personali** (www.garanteprivacy.it).
+
+Fornire i dati è facoltativo, ma senza nome, email e messaggio non possiamo rispondere alla tua richiesta.

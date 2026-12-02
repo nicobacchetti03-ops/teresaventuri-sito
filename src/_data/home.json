@@ -77,6 +77,17 @@
     "banner_testo": "Una gift card per un trattamento o una consulenza, a tema Natale, compleanno o classico.",
     "titolo": "Regala una gift card",
     "intro": "Scegli il trattamento o la consulenza, scrivi a chi è dedicata e guarda il voucher prendere forma. Poi lo invii a me: ti confermo i dettagli e lo spedisco all'indirizzo email indicato.",
-    "nota": "Anteprima. La gift card è valida solo dopo la conferma di Teresa."
+    "nota": "Anteprima. La gift card è valida solo dopo la conferma di Teresa.",
+    "condizioni_titolo": "Condizioni della gift card",
+    "condizioni": [
+      "La gift card è valida solo dopo la conferma di Teresa Venturi, che la invia all'indirizzo email indicato con un codice personale. L'anteprima creata sul sito non ha valore.",
+      "È valida 12 mesi dalla data di emissione indicata nella conferma.",
+      "Dà diritto al trattamento o alla consulenza scelti. Con l'accordo di Teresa si può sostituire con un altro servizio di valore equivalente.",
+      "Per usarla basta prenotare un appuntamento su WhatsApp o al 329 792 3353, indicando il codice. Le consulenze si possono fare anche online, i trattamenti solo in sede.",
+      "Gli appuntamenti si possono spostare avvisando almeno 24 ore prima.",
+      "La gift card non è rimborsabile né convertibile in denaro. Si può regalare a un'altra persona avvisando Teresa.",
+      "Se smarrisci la gift card, contatta Teresa: il codice è registrato e la si può recuperare.",
+      "Consulenze e trattamenti non costituiscono atto medico e non sostituiscono il parere del medico."
+    ]
   }
 }

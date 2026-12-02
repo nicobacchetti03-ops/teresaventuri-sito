@@ -285,6 +285,8 @@ content:
           - { name: titolo, label: Titolo della pagina, type: string }
           - { name: intro, label: Testo della pagina, type: text }
           - { name: nota, label: Nota sotto il voucher, type: string }
+          - { name: condizioni_titolo, label: Titolo delle condizioni, type: string }
+          - { name: condizioni, label: Condizioni della gift card, description: "Un punto per ogni condizione.", type: text, list: true }
 
   - name: site
     label: Contatti e impostazioni

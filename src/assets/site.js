@@ -226,3 +226,6 @@ if (form) {
     out.querySelector('[data-prefill-tema]').addEventListener('click', () => prefill('Tema Natale', '', `Vorrei il mio Tema Natale (segno: ${name}).`));
   });
 }
+
+// gift card: the "Leggi le condizioni" link opens the terms
+document.querySelector('[data-open-terms]')?.addEventListener('click', () => { const d = document.getElementById('condizioni'); if (d) d.open = true; });

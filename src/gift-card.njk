@@ -26,13 +26,19 @@ pageDescription: "Crea una gift card per un trattamento olistico o una consulenz
           <div class="field"><label for="g-mail">Email a cui inviare la gift card</label><input id="g-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="g-mail-err"><p class="field__error" id="g-mail-err" hidden>Scrivi un indirizzo email con la @, come nome@esempio.it.</p></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Crea la gift card</button></div>
         </form>
-        <div class="gc-preview"><canvas class="gc-canvas" width="1600" height="900" role="img" aria-label="Anteprima della gift card"></canvas><p class="gc-note">{{ home.gift_card.nota }}</p>
+        <div class="gc-preview"><canvas class="gc-canvas" width="1600" height="900" role="img" aria-label="Anteprima della gift card"></canvas><p class="gc-note">{{ home.gift_card.nota }} <a href="#condizioni" data-open-terms>Leggi le condizioni</a></p>
         <div class="gc-done" data-gift-done hidden>
           <p class="gc-done__t">La tua gift card è pronta.</p>
           <p class="t-small">Inviami la richiesta: ti confermo disponibilità e modalità, poi la spedisco a <b data-gift-mail></b>.</p>
           <div class="btn-row"><a class="btn btn--primary" href="#" data-gift-send>Invia la richiesta su WhatsApp</a><button class="btn btn--secondary" type="button" data-gift-dl>Scarica il voucher</button></div>
         </div>
         </div>
+        {% if home.gift_card.condizioni and home.gift_card.condizioni.length %}
+        <details class="gc-terms" id="condizioni">
+          <summary>{{ home.gift_card.condizioni_titolo or "Condizioni della gift card" }}</summary>
+          <ol>{% for c in home.gift_card.condizioni %}<li>{{ c }}</li>{% endfor %}</ol>
+        </details>
+        {% endif %}
       </div>
     </div>
   </section>
