@@ -304,6 +304,7 @@ content:
       - { name: partita_iva, label: Partita IVA, description: "Obbligatoria sul sito di un professionista: compare nel piè di pagina.", type: string }
       - { name: sede_legale, label: Sede legale, description: "Compare nel piè di pagina accanto alla Partita IVA.", type: string }
       - { name: disclaimer, label: Avvertenza (L. 4/2013), description: "Compare sotto consulenze e trattamenti e nel piè di pagina.", type: text }
+      - { name: gift_card_attiva, label: Mostra la sezione Gift card, description: "Togli la spunta per nascondere la gift card da menu e piè di pagina. La pagina mostra «non disponibili al momento».", type: boolean }
       - { name: footer_descrizione, label: Frase nel piè di pagina, type: string }
       - { name: crediti_immagini, label: Nota sulle immagini, description: "Da cancellare quando tutte le foto saranno reali.", type: string }
       - { name: seo_titolo, label: Titolo per Google, type: string }

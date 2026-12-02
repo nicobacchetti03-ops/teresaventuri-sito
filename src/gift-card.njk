@@ -6,6 +6,7 @@ ogImage: "/share-gift-card.jpg"
 ogAlt: "Esempio di gift card di Teresa Venturi, naturopata"
 pageDescription: "Crea una gift card per un trattamento olistico o una consulenza astrologica con Teresa Venturi, naturopata: tema classico, Natale o compleanno."
 ---
+{% if site.gift_card_attiva %}
   <section class="section gc-page" id="gift-card" aria-labelledby="gift-h">
     <div class="wrap">
       <div class="section-head">
@@ -44,3 +45,14 @@ pageDescription: "Crea una gift card per un trattamento olistico o una consulenz
       </div>
     </div>
   </section>
+{% else %}
+  <section class="section gc-page" id="gift-card" aria-labelledby="gift-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="gift-h">Gift card non disponibili al momento</h1>
+        <p>In questo periodo le gift card non sono attive. Per un regalo o per qualsiasi informazione scrivimi su WhatsApp o dal modulo di contatto.</p>
+      </div>
+      <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/{{ site.whatsapp }}">Scrivimi su WhatsApp</a><a class="btn btn--secondary" href="/#contatti">Chiedi informazioni</a></div>
+    </div>
+  </section>
+{% endif %}

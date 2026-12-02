@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ pageTitle or site.seo_titolo }}</title>
 <meta name="description" content="{{ pageDescription or site.seo_descrizione }}">
-{% if not build.index %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if not build.index or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="canonical" href="{{ site.dominio }}{{ page.url | replace('index.html','') | replace('404.html','') }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">

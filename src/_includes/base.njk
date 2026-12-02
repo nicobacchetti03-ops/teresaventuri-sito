@@ -51,7 +51,7 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="{{ h }}#chi-sono">Chi sono</a></div>
       {% if collections.eventiOrdinati.length %}<div class="nav__item"><a class="nav__link" href="{{ h }}#eventi">Eventi</a></div>{% endif %}
-      <div class="nav__item"><a class="nav__link" href="/gift-card/">Gift card</a></div>
+      {% if site.gift_card_attiva %}<div class="nav__item"><a class="nav__link" href="/gift-card/">Gift card</a></div>{% endif %}
       <div class="nav__item"><a class="nav__link" href="{{ h }}#domande">FAQ</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ h }}#sedi">Sedi</a></div>
     </nav>
@@ -68,9 +68,9 @@
 {{ content | safe }}
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" {% if showBanner %}aria-labelledby="close-h"{% else %}aria-label="Piè di pagina"{% endif %}>
+<footer class="footer closing footer--dark ground-inverse" id="contact" {% if showBanner and site.gift_card_attiva %}aria-labelledby="close-h"{% else %}aria-label="Piè di pagina"{% endif %}>
   <div class="wrap">
-    {% if showBanner %}<a class="gc-banner" href="/gift-card/">
+    {% if showBanner and site.gift_card_attiva %}<a class="gc-banner" href="/gift-card/">
       <span class="gc-banner__card" aria-hidden="true"><img src="/logo.svg" alt="" width="44" height="44"><i>Gift card</i></span>
       <span class="gc-banner__txt"><span class="gc-banner__h" id="close-h">{{ home.gift_card.banner_titolo }}</span><span class="gc-banner__p">{{ home.gift_card.banner_testo }}</span></span>
       <span class="btn btn--primary gc-banner__btn">Crea una gift card</span>
@@ -81,7 +81,7 @@
           <a class="nav__logo" href="{{ '#top' if isHome else '/' }}"><img src="/logo.svg" alt="" width="48" height="48">{{ site.nome }}</a>
           <p class="footer__lede">{{ site.footer_descrizione }}</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h2>Servizi</h2><ul><li><a href="{{ h }}#servizi">Trattamenti olistici</a></li><li><a href="{{ h }}#servizi">Consulenze astrologiche</a></li><li><a href="/gift-card/">Gift card</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h2>Servizi</h2><ul><li><a href="{{ h }}#servizi">Trattamenti olistici</a></li><li><a href="{{ h }}#servizi">Consulenze astrologiche</a></li>{% if site.gift_card_attiva %}<li><a href="/gift-card/">Gift card</a></li>{% endif %}</ul></div>
         <div class="span-2 footer__col"><h2>Informazioni</h2><ul><li><a href="{{ h }}#percorso">Percorso</a></li><li><a href="{{ h }}#domande">Domande</a></li><li><a href="{{ h }}#sedi">Sedi</a></li></ul></div>
         <div class="span-2 footer__col"><h2>Contatti</h2><ul><li><a href="{{ waBase }}">WhatsApp</a></li><li><a href="tel:+{{ site.whatsapp }}">{{ site.telefono }}</a></li>{% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}</ul></div>
       </div>
