@@ -1,0 +1,3 @@
+/gift-card.html  /gift-card/  301
+/privacy.html  /privacy/  301
+/eventi/*.html  /eventi/:splat/  301

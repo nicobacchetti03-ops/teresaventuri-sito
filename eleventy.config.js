@@ -51,7 +51,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", processMedia);
 
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/logo.svg": "logo.svg", "src/share.jpg": "share.jpg", "src/_headers": "_headers" });
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/logo.svg": "logo.svg", "src/share.jpg": "share.jpg", "src/_headers": "_headers", "src/_redirects": "_redirects" });
   eleventyConfig.addWatchTarget("src/assets/");
   eleventyConfig.addWatchTarget("src/media/");
 

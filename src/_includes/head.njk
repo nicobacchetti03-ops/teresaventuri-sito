@@ -3,12 +3,12 @@
 <title>{{ pageTitle or site.seo_titolo }}</title>
 <meta name="description" content="{{ pageDescription or site.seo_descrizione }}">
 {% if not build.index %}<meta name="robots" content="noindex, nofollow">{% endif %}
-<link rel="canonical" href="{{ site.dominio }}{{ page.url | replace('index.html','') }}">
+<link rel="canonical" href="{{ site.dominio }}{{ page.url | replace('index.html','') | replace('404.html','') }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="{{ ogTitle or (site.nome + ', ' + site.professione) }}">
 <meta property="og:description" content="{{ pageDescription or site.seo_descrizione }}">
-<meta property="og:url" content="{{ site.dominio }}{{ page.url | replace('index.html','') }}">
+<meta property="og:url" content="{{ site.dominio }}{{ page.url | replace('index.html','') | replace('404.html','') }}">
 <meta property="og:image" content="{{ site.dominio }}{{ ogImage or '/share.jpg' }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">

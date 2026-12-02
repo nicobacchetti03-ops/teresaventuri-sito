@@ -1,6 +1,6 @@
 ---
 layout: pagina.njk
-permalink: /privacy.html
+permalink: /privacy/
 titolo: Informativa privacy
 pageTitle: "Informativa privacy: Teresa Venturi, naturopata"
 pageDescription: "Come vengono trattati i dati personali raccolti dal sito di Teresa Venturi, naturopata: modulo di contatto, gift card, cookie."
