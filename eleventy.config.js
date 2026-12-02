@@ -60,6 +60,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("evIso", iso);
   eleventyConfig.addFilter("evDay", (v) => cap(fmt(v, { weekday: "long", day: "numeric", month: "long", year: "numeric" })));
   eleventyConfig.addFilter("evDayShort", (v) => fmt(v, { day: "numeric", month: "long" }));
+  eleventyConfig.addFilter("evYear", (v) => { const w = wall(v); return w ? String(w.y) : ""; });
   eleventyConfig.addFilter("evNum", (v) => fmt(v, { day: "numeric" }));
   eleventyConfig.addFilter("evMon", (v) => fmt(v, { month: "short" }).replace(".", ""));
   eleventyConfig.addFilter("evTime", (v) => { const w = wall(v); return w ? `${pad(w.h)}:${pad(w.mi)}` : ""; });

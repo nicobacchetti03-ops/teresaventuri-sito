@@ -9,7 +9,7 @@ Questa pagina spiega come vengono trattati i dati che invii con il modulo di con
 
 ## Titolare del trattamento
 
-Teresa Venturi, naturopata. I recapiti completi del titolare saranno indicati qui.
+Teresa Venturi, naturopata. P. IVA IT04600090981. Sede legale: Via Umberto Primo 5, 25087 Salò (BS).
 
 ## Quali dati e perché
 

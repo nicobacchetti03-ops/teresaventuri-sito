@@ -33,6 +33,14 @@ content:
         options:
           time: true
           format: "yyyy-MM-dd'T'HH:mm"
+      - name: periodo
+        label: Periodo (facoltativo)
+        description: Per corsi e percorsi su più giorni, ad esempio «Febbraio – marzo 2026». Se compilato, sostituisce la data sul sito; la data sopra serve solo per l'ordine.
+        type: string
+      - name: orario
+        label: Orario scritto a mano (facoltativo)
+        description: Ad esempio «Calendario concordato con i partecipanti». Vuoto = si usa l'ora indicata sopra.
+        type: string
       - name: durata_ore
         label: Durata in ore
         description: Serve per il promemoria nel calendario. Se non sai, lascia 2.
@@ -73,8 +81,8 @@ content:
             label: Ruolo (facoltativo)
             type: string
       - name: ingresso
-        label: Ingresso
-        description: Ad esempio «Libero, con prenotazione»
+        label: Partecipazione
+        description: Ad esempio «Ingresso libero, con prenotazione» oppure «Gruppo di 4 persone»
         type: string
       - name: locandina
         label: Locandina
@@ -146,6 +154,10 @@ content:
       - name: dettaglio
         label: Indirizzo o presso
         description: Via e quartiere, oppure ad esempio «Presso Rigenera».
+        type: string
+      - name: mappa
+        label: Link Google Maps
+        description: Apri il luogo su Google Maps, premi «Condividi» e incolla qui il link. Vuoto = nessun link.
         type: string
       - name: online
         label: È la voce «online»
@@ -282,6 +294,8 @@ content:
       - { name: instagram, label: Link Instagram, description: "L'indirizzo completo del profilo. Vuoto = icona nascosta.", type: string }
       - { name: facebook, label: Link Facebook, description: "L'indirizzo completo della pagina. Vuoto = icona nascosta.", type: string }
       - { name: partita_iva, label: Partita IVA, description: "Obbligatoria sul sito di un professionista: compare nel piè di pagina.", type: string }
+      - { name: sede_legale, label: Sede legale, description: "Compare nel piè di pagina accanto alla Partita IVA.", type: string }
+      - { name: disclaimer, label: Avvertenza (L. 4/2013), description: "Compare sotto consulenze e trattamenti e nel piè di pagina.", type: text }
       - { name: footer_descrizione, label: Frase nel piè di pagina, type: string }
       - { name: crediti_immagini, label: Nota sulle immagini, description: "Da cancellare quando tutte le foto saranno reali.", type: string }
       - { name: seo_titolo, label: Titolo per Google, type: string }

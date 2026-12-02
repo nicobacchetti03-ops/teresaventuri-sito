@@ -45,6 +45,7 @@ showBanner: true
         <p class="swipe-hint">Scorri per vedere tutti i servizi</p>
       </div>
       {% endfor %}
+      {% if site.disclaimer %}<p class="disclaimer">{{ site.disclaimer }}</p>{% endif %}
     </div>
   </section>
 
@@ -140,11 +141,11 @@ showBanner: true
         {% for e in collections.eventiOrdinati %}
           <li class="ev-card" data-date="{{ e.data.data_ora | evIso }}">
             <a href="{{ e.url }}">
-              <div class="ev-card__img">{% if e.data.locandina %}<img src="{{ e.data.locandina | img(600) }}" alt="{{ e.data.locandina_alt }}" loading="lazy" width="{{ e.data.locandina | imgw }}" height="{{ e.data.locandina | imgh }}">{% endif %}<span class="ev-date"><b>{{ e.data.data_ora | evNum }}</b>{{ e.data.data_ora | evMon }}</span></div>
+              <div class="ev-card__img">{% if e.data.locandina %}<img src="{{ e.data.locandina | img(600) }}" alt="{{ e.data.locandina_alt }}" loading="lazy" width="{{ e.data.locandina | imgw }}" height="{{ e.data.locandina | imgh }}">{% endif %}<span class="ev-date">{% if e.data.periodo %}<b>{{ e.data.data_ora | evMon }}</b>{{ e.data.data_ora | evYear }}{% else %}<b>{{ e.data.data_ora | evNum }}</b>{{ e.data.data_ora | evMon }} {{ e.data.data_ora | evYear }}{% endif %}</span></div>
               <span class="ev-status" data-status></span>
-              <span class="ev-serie">{% if e.data.serie %}{{ e.data.serie }} · {% endif %}ore {{ e.data.data_ora | evTime }}</span>
+              <span class="ev-serie">{% if e.data.serie %}{{ e.data.serie }} · {% endif %}{% if e.data.periodo %}{{ e.data.periodo }}{% else %}ore {{ e.data.data_ora | evTime }}{% endif %}</span>
               <h3>{{ e.data.titolo }}</h3>
-              <span class="ev-place">{{ e.data.citta }}{% if e.data.luogo %}, presso {{ e.data.luogo }}{% endif %}</span>
+              <span class="ev-place">{{ e.data.citta }}{% if e.data.luogo %}, {{ e.data.luogo }}{% endif %}</span>
               <span class="ev-more">Dettagli evento</span>
             </a>
           </li>
@@ -162,7 +163,7 @@ showBanner: true
       </div>
       <div class="grid grid--top">
         <ul class="places span-6">
-          {% for s in sedi %}<li><span class="places__town">{% if s.online %}<em>{{ s.citta }}</em>{% else %}{{ s.citta }}{% endif %}</span><span class="places__where">{{ s.dettaglio }}</span></li>
+          {% for s in sedi %}<li><span class="places__town">{% if s.online %}<em>{{ s.citta }}</em>{% else %}{{ s.citta }}{% endif %}</span><span class="places__where">{{ s.dettaglio }}{% if s.mappa %}<a class="places__map" href="{{ s.mappa }}" target="_blank" rel="noopener">Apri in Google Maps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}</span></li>
           {% endfor %}
         </ul>
         <div class="frame frame--photo span-6 start-7">

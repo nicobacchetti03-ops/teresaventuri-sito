@@ -1,11 +1,12 @@
 {%- set wa = 'https://wa.me/' + site.whatsapp -%}
 {%- set dove = luogo + (', ' if luogo and indirizzo else '') + indirizzo + ', ' + citta -%}
-{%- set giorno = data_ora | evDay -%}
+{%- set giorno = periodo or (data_ora | evDay) -%}
+{%- set ora = orario or (data_ora | evTime) -%}
 <!doctype html>
 <html lang="it" data-radius="soft" data-buttons="tonal">
 <head>
 {% set pageTitle = titolo + (' · ' + serie if serie else '') + ' · Teresa Venturi' %}
-{% set pageDescription = 'Serata' + (' del ciclo «' + serie + '»' if serie else '') + ' presentata da ' + presenta + '. ' + giorno + ', ore ' + (data_ora | evTime) + ', ' + citta + '. ' + (ingresso or '') %}
+{% set pageDescription = titolo + (', ciclo «' + serie + '»' if serie else '') + ', con ' + presenta + '. ' + giorno + (', ore ' + ora if not orario else '') + ', ' + citta + '. ' + (ingresso or '') %}
 {% set ogTitle = titolo %}
 {% set ogImage = (locandina | img(1200)) if locandina else '' %}
 {% include "head.njk" %}
@@ -72,11 +73,11 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 
       <h1>{{ titolo }}</h1>
       <ul class="facts">
         <li><b>Data</b><span>{{ giorno }}</span></li>
-        <li><b>Orario</b><span>{{ data_ora | evTime }}</span></li>
+        <li><b>Orario</b><span>{{ ora }}</span></li>
         <li><b>Luogo</b><span>{{ dove }}</span></li>
         {% if presenta %}<li><b>Presenta</b><span>{{ presenta }}</span></li>{% endif %}
         {% if ospiti and ospiti.length %}<li><b>Con</b><span>{% for o in ospiti %}{{ o.nome }}{% if o.ruolo %}, {{ o.ruolo }}{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</span></li>{% endif %}
-        {% if ingresso %}<li><b>Ingresso</b><span>{{ ingresso }}</span></li>{% endif %}
+        {% if ingresso %}<li><b>Partecipazione</b><span>{{ ingresso }}</span></li>{% endif %}
       </ul>
       <div class="desc">{{ content | safe }}</div>
       <div class="actions" data-open>
@@ -96,7 +97,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 
       {% if altri.length %}
       <section class="other" aria-labelledby="other-h">
         <h2 id="other-h">{{ "Altri eventi" if altri.length > 1 else "Un altro evento" }}</h2>
-        {% for o in altri %}<a class="card" href="{{ o.url }}">{% if o.data.locandina %}<img src="{{ o.data.locandina | img(600) }}" alt="">{% endif %}<span><span class="small" data-other-status data-start="{{ o.data.data_ora | evIso }}">{{ o.data.data_ora | evDay }} · {{ o.data.data_ora | evTime }}</span><span class="t">{{ o.data.titolo }}</span></span></a>
+        {% for o in altri %}<a class="card" href="{{ o.url }}">{% if o.data.locandina %}<img src="{{ o.data.locandina | img(600) }}" alt="">{% endif %}<span><span class="small" data-other-status data-start="{{ o.data.data_ora | evIso }}">{% if o.data.periodo %}{{ o.data.periodo }}{% else %}{{ o.data.data_ora | evDay }} · {{ o.data.data_ora | evTime }}{% endif %}</span><span class="t">{{ o.data.titolo }}</span></span></a>
         {% endfor %}
       </section>
       {% endif %}

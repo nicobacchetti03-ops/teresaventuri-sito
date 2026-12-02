@@ -1,0 +1,55 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "Teresa Venturi" [ref=f1e4]:
+        - /url: /
+      - link "Tutti gli eventi →" [ref=f1e5]:
+        - /url: /#eventi
+  - main [ref=f1e6]:
+    - generic [ref=f1e7]:
+      - figure [ref=f1e8]:
+        - img "Locandina del percorso «Astrologia evolutiva», febbraio e marzo 2026, con un pianeta azzurro su fondo scuro" [ref=f1e9]
+      - generic [ref=f1e10]:
+        - generic [ref=f1e11]: Evento concluso
+        - heading "Astrologia evolutiva" [level=1] [ref=f1e12]
+        - list [ref=f1e13]:
+          - listitem [ref=f1e14]:
+            - generic [ref=f1e15]: Data
+            - generic [ref=f1e16]: Febbraio – marzo 2026
+          - listitem [ref=f1e17]:
+            - generic [ref=f1e18]: Orario
+            - generic [ref=f1e19]: Calendario concordato con gli interessati
+          - listitem [ref=f1e20]:
+            - generic [ref=f1e21]: Luogo
+            - generic [ref=f1e22]: Komorebi, Via Benedetto Croce 31, Brescia
+          - listitem [ref=f1e23]:
+            - generic [ref=f1e24]: Presenta
+            - generic [ref=f1e25]: Teresa Venturi
+          - listitem [ref=f1e26]:
+            - generic [ref=f1e27]: Ingresso
+            - generic [ref=f1e28]: Gruppo di 4 persone, 8 incontri da 2 ore
+        - generic [ref=f1e29]:
+          - paragraph [ref=f1e30]: "Un percorso per conoscersi attraverso gli archetipi astrologici: i concetti base dell'astrologia, i segni zodiacali, le case e i pianeti, per iniziare a comprendere il proprio Tema Natale."
+          - paragraph [ref=f1e31]: Il percorso è pensato per un piccolo gruppo di 4 persone, in 8 incontri da 2 ore, con un calendario concordato con i partecipanti.
+        - generic [ref=f1e32]:
+          - link "Avvisami dei prossimi incontri" [ref=f1e33] [cursor=pointer]:
+            - /url: https://wa.me/393297923353?text=Ciao%20Teresa%2C%20vorrei%20essere%20avvisata%20dei%20prossimi%20incontri.
+          - link "Vedi gli altri eventi" [ref=f1e34] [cursor=pointer]:
+            - /url: /#eventi
+        - region "Altri eventi" [ref=f1e35]:
+          - heading "Altri eventi" [level=2] [ref=f1e36]
+          - link "Giovedì 10 dicembre 2026 · 20:30 L'anima in viaggio dopo la morte, tradizioni a confronto" [ref=f1e37]:
+            - /url: /eventi/l-anima-in-viaggio.html
+            - generic [ref=f1e38]:
+              - text: Giovedì 10 dicembre 2026 · 20:30
+              - generic [ref=f1e39]: L'anima in viaggio dopo la morte, tradizioni a confronto
+          - link "Giovedì 19 novembre 2026 · 20:30 · concluso Il ciclo della vita, il senso del vivere" [ref=f1e40]:
+            - /url: /eventi/il-ciclo-della-vita.html
+            - generic [ref=f1e41]:
+              - text: Giovedì 19 novembre 2026 · 20:30 · concluso
+              - generic [ref=f1e42]: Il ciclo della vita, il senso del vivere
+  - contentinfo [ref=f1e43]:
+    - generic [ref=f1e44]:
+      - generic [ref=f1e45]: © 2026 Teresa Venturi, naturopata
+      - link "Torna al sito" [ref=f1e46]:
+        - /url: /

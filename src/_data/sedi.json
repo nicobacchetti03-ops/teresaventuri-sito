@@ -1,27 +1,26 @@
 [
   {
-    "citta": "Salò",
-    "dettaglio": "Indirizzo in arrivo",
-    "online": false
-  },
-  {
     "citta": "Brescia",
     "dettaglio": "Indirizzo in arrivo",
+    "mappa": "",
     "online": false
   },
   {
     "citta": "Manerba del Garda",
-    "dettaglio": "Studio S. Podavini",
+    "dettaglio": "Studio SP · Stefano Podavini, Via Campagnola 34",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Studio+SP+Stefano+Podavini+Via+Campagnola+34+25080+Manerba+del+Garda+BS",
     "online": false
   },
   {
     "citta": "Vestone",
-    "dettaglio": "Presso Rigenera",
+    "dettaglio": "Rigenera di Simona Foglio, Via Casimiro Bonomi 1",
+    "mappa": "https://maps.app.goo.gl/Dgh7at3ebjT9t9gu5",
     "online": false
   },
   {
     "citta": "Online",
     "dettaglio": "In videochiamata",
+    "mappa": "",
     "online": true
   }
 ]

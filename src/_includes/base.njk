@@ -87,8 +87,9 @@
       </div>
       <div class="footer__legal">
         <div class="socials">{% if site.instagram %}<a href="{{ site.instagram }}" aria-label="Instagram">{{ ig() }}</a>{% endif %}{% if site.facebook %}<a href="{{ site.facebook }}" aria-label="Facebook">{{ fb() }}</a>{% endif %}<a href="{{ waBase }}" aria-label="WhatsApp">{{ wa() }}</a></div>
-        <span>&copy; {{ build.year }} {{ site.nome }}{% if site.partita_iva %} &nbsp;·&nbsp; P. IVA {{ site.partita_iva }}{% endif %} &nbsp; <a href="/privacy.html">Privacy</a></span>
+        <span>&copy; {{ build.year }} {{ site.nome }}, {{ site.professione }}{% if site.partita_iva %} · P. IVA {{ site.partita_iva }}{% endif %}{% if site.sede_legale %} · Sede legale: {{ site.sede_legale }}{% endif %} · <a href="/privacy.html">Privacy</a></span>
         {% if site.crediti_immagini %}<span class="credits">{{ site.crediti_immagini }}</span>{% endif %}
+        {% if site.disclaimer %}<p class="footer__disclaimer">{{ site.disclaimer }}</p>{% endif %}
       </div>
     </div>
   </div>

@@ -216,7 +216,7 @@ if (form) {
     turn = target;
     wheel.style.setProperty('--needle', turn + 'deg'); wheel.classList.add('has-sign');
     wheel.querySelectorAll('.is-on').forEach(n => n.classList.remove('is-on'));
-    wheel.querySelector('#zs' + k)?.classList.add('is-on'); wheel.querySelector('#zt' + k)?.classList.add('is-on');
+    wheel.querySelector('#zs' + k)?.classList.add('is-on'); wheel.querySelector('#zt' + k)?.classList.add('is-on'); wheel.querySelector('#zg' + k)?.classList.add('is-on');
     out.innerHTML = `<p class="arch-act">${ACTS[Math.floor(k / 4)]}</p><h3>${name} · ${who}</h3><p class="arch-stage">${stage}</p><p>${text}</p><a class="link" href="#contatti" data-prefill-tema>Chiedi il tuo Tema Natale</a>`;
     out.querySelector('[data-prefill-tema]').addEventListener('click', () => prefill('Tema Natale', '', `Vorrei il mio Tema Natale (segno: ${name}).`));
   });

@@ -1,0 +1,434 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Vai al contenuto" [ref=e4]:
+        - /url: "#top"
+      - link "Teresa Venturi" [ref=e5]:
+        - /url: "#top"
+      - navigation "Principale" [ref=e6]:
+        - link "Servizi" [ref=e8]:
+          - /url: "#servizi"
+        - link "Chi sono" [ref=e12]:
+          - /url: "#chi-sono"
+        - link "Eventi" [ref=e14]:
+          - /url: "#eventi"
+        - link "Gift card" [ref=e16]:
+          - /url: /gift-card.html
+        - link "FAQ" [ref=e18]:
+          - /url: "#domande"
+        - link "Sedi" [ref=e20]:
+          - /url: "#sedi"
+      - link "Chiedi informazioni" [ref=e22] [cursor=pointer]:
+        - /url: "#contatti"
+  - main [ref=e23]:
+    - region "Teresa Venturi, naturopata" [ref=e24]:
+      - img "Una donna di spalle cammina a piedi nudi sulla riva di un lago all'alba" [ref=e26]
+      - generic [ref=e29]:
+        - heading "Teresa Venturi, naturopata" [level=1] [ref=e30]:
+          - generic [ref=e32]: Teresa
+          - generic [ref=e34]: Venturi,
+          - emphasis [ref=e35]:
+            - generic [ref=e37]: naturopata
+        - paragraph [ref=e38]:
+          - text: «Un viaggio di mille miglia inizia con un singolo passo.»
+          - generic [ref=e39]: Lao Tzu
+        - generic [ref=e40]:
+          - link "Chiedi informazioni" [ref=e41] [cursor=pointer]:
+            - /url: "#contatti"
+          - link "Trova il tuo percorso" [ref=e44] [cursor=pointer]:
+            - /url: "#trova"
+    - region "Consulenze e trattamenti" [ref=e45]:
+      - generic [ref=e46]:
+        - generic [ref=e47]:
+          - heading "Consulenze e trattamenti" [level=2] [ref=e48]
+          - paragraph [ref=e49]: "Considero la persona nella sua totalità: corpo, mente e spirito. Lo stato di benessere nasce proprio dall'equilibrio e dall'armonia di questi tre elementi. Per questa ragione integro nel mio lavoro più strumenti."
+        - tablist "Servizi" [ref=e50]:
+          - tab "Trattamenti olistici" [selected] [ref=e51] [cursor=pointer]
+          - tab "Consulenze astrologiche" [ref=e52] [cursor=pointer]
+        - tabpanel "Trattamenti olistici" [ref=e53]:
+          - generic [ref=e54]:
+            - list [ref=e55]:
+              - listitem [ref=e56]:
+                - generic [ref=e57]: Consulenza Naturopatica
+                - paragraph [ref=e58]: Spazio di ascolto finalizzato a costruire un percorso naturale e su misura, orientato al riequilibrio dell'energia e dell'armonia nel quotidiano.
+                - link "Chiedi" [ref=e59]:
+                  - /url: https://wa.me/393297923353?text=Ciao%20Teresa%2C%20vorrei%20informazioni%20su%3A%20Consulenza%20Naturopatica
+              - listitem [ref=e62]:
+                - generic [ref=e63]: Consulenza Fiori di Bach
+                - paragraph [ref=e64]: Spazio di ascolto finalizzato a individuare le essenze floreali più adatte a sostenere l'equilibrio emotivo della persona nel momento presente.
+                - link "Chiedi" [ref=e65]:
+                  - /url: https://wa.me/393297923353?text=Ciao%20Teresa%2C%20vorrei%20informazioni%20su%3A%20Consulenza%20Fiori%20di%20Bach
+              - listitem [ref=e68]:
+                - generic [ref=e69]: Riflessologia plantare
+                - paragraph [ref=e70]: Tecnica di massaggio e digitopressione applicata sui punti riflessi del piede. Ristabilisce l'equilibrio energetico e stimola il benessere psico-fisico dell'organismo.
+                - link "Chiedi" [ref=e71]:
+                  - /url: https://wa.me/393297923353?text=Ciao%20Teresa%2C%20vorrei%20informazioni%20su%3A%20Riflessologia%20plantare
+              - listitem [ref=e74]:
+                - generic [ref=e75]: Tecnica Metamorfica
+                - paragraph [ref=e76]: Si basa su un tocco leggero su piedi, mani e testa. Risveglia la forza vitale favorendo il naturale processo di trasformazione interiore.
+                - link "Chiedi" [ref=e77]:
+                  - /url: https://wa.me/393297923353?text=Ciao%20Teresa%2C%20vorrei%20informazioni%20su%3A%20Tecnica%20Metamorfica
+              - listitem [ref=e80]:
+                - generic [ref=e81]: Le 152 manovre del massaggio Ayurvedico
+                - paragraph [ref=e82]: Favorisce il rilassamento, scioglie le tensioni e riequilibra l'organismo. Sostiene il ritorno venoso e linfatico e distende il sistema nervoso.
+                - link "Chiedi" [ref=e83]:
+                  - /url: https://wa.me/393297923353?text=Ciao%20Teresa%2C%20vorrei%20informazioni%20su%3A%20Le%20152%20manovre%20del%20massaggio%20Ayurvedico
+              - listitem [ref=e86]:
+                - generic [ref=e87]: Massaggio del Kerala
+                - paragraph [ref=e88]: Attiva la circolazione arteriosa, favorisce la disintossicazione ed è considerato un coadiuvante nell'eliminazione dei lipidi.
+                - link "Chiedi" [ref=e89]:
+                  - /url: https://wa.me/393297923353?text=Ciao%20Teresa%2C%20vorrei%20informazioni%20su%3A%20Massaggio%20del%20Kerala
+            - img "Mani di due persone su un tavolo di legno con quaderno, boccette ambrate e una tazza di tisana" [ref=e93]
+    - region "Trova il percorso per te" [ref=e94]:
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - heading "Trova il percorso per te" [level=2] [ref=e99]
+            - paragraph [ref=e100]: Tre domande, meno di un minuto. Ti suggerisco da dove partire e prepariamo insieme la richiesta.
+          - paragraph [ref=e101]: "È solo un primo orientamento: ne parliamo meglio nel primo incontro."
+        - generic [ref=e108]:
+          - paragraph [ref=e109]: Domanda 1 di 3
+          - heading "Cosa cerchi in questo momento?" [level=3] [ref=e110]
+          - generic [ref=e111]:
+            - button "Conoscermi meglio" [ref=e112] [cursor=pointer]
+            - button "Ritrovare calma nel corpo" [ref=e113] [cursor=pointer]
+            - button "Attraversare un cambiamento" [ref=e114] [cursor=pointer]
+            - button "Capire una relazione" [ref=e115] [cursor=pointer]
+    - region "Scopri il tuo archetipo" [ref=e116]:
+      - generic [ref=e118]:
+        - generic [ref=e119]:
+          - generic [ref=e120]:
+            - heading "Scopri il tuo archetipo" [level=2] [ref=e121]
+            - paragraph [ref=e122]: Paragonando lo zodiaco al Viaggio dell'Eroe, scopri a quale archetipo corrisponde il tuo segno. Scegli il giorno e il mese in cui sei nata o nato.
+          - generic [ref=e123]:
+            - generic [ref=e124]:
+              - generic [ref=e125]: Giorno
+              - combobox "Giorno" [ref=e126]:
+                - option "1" [selected]
+                - option "2"
+                - option "3"
+                - option "4"
+                - option "5"
+                - option "6"
+                - option "7"
+                - option "8"
+                - option "9"
+                - option "10"
+                - option "11"
+                - option "12"
+                - option "13"
+                - option "14"
+                - option "15"
+                - option "16"
+                - option "17"
+                - option "18"
+                - option "19"
+                - option "20"
+                - option "21"
+                - option "22"
+                - option "23"
+                - option "24"
+                - option "25"
+                - option "26"
+                - option "27"
+                - option "28"
+                - option "29"
+                - option "30"
+                - option "31"
+            - generic [ref=e127]:
+              - generic [ref=e128]: Mese
+              - combobox "Mese" [ref=e129]:
+                - option "gennaio"
+                - option "febbraio"
+                - option "marzo"
+                - option "aprile"
+                - option "maggio"
+                - option "giugno"
+                - option "luglio"
+                - option "agosto"
+                - option "settembre"
+                - option "ottobre"
+                - option "novembre" [selected]
+                - option "dicembre"
+            - button "Scopri l'archetipo" [ref=e130] [cursor=pointer]
+        - 'img "Ruota dello zodiaco: Ariete in casa 1 a sinistra, Bilancia a destra, Capricorno in alto, Cancro in basso" [ref=e134]':
+          - generic [ref=e220]: Ariete
+          - generic [ref=e221]: "1"
+          - generic [ref=e222]: Toro
+          - generic [ref=e223]: "2"
+          - generic [ref=e224]: Gemelli
+          - generic [ref=e225]: "3"
+          - generic [ref=e226]: Cancro
+          - generic [ref=e227]: "4"
+          - generic [ref=e228]: Leone
+          - generic [ref=e229]: "5"
+          - generic [ref=e230]: Vergine
+          - generic [ref=e231]: "6"
+          - generic [ref=e232]: Bilancia
+          - generic [ref=e233]: "7"
+          - generic [ref=e234]: Scorpione
+          - generic [ref=e235]: "8"
+          - generic [ref=e236]: Sagittario
+          - generic [ref=e237]: "9"
+          - generic [ref=e238]: Capricorno
+          - generic [ref=e239]: "10"
+          - generic [ref=e240]: Acquario
+          - generic [ref=e241]: "11"
+          - generic [ref=e242]: Pesci
+          - generic [ref=e243]: "12"
+    - region "Chi sono" [ref=e247]:
+      - generic [ref=e249]:
+        - generic [ref=e250]:
+          - heading "Chi sono" [level=2] [ref=e252]
+          - paragraph [ref=e253]: Sono Teresa, naturopata. Mi sono avvicinata al mondo olistico e all'astrologia cercando un modo gentile di prendermi cura di me, e oggi lo condivido con chi viene a trovarmi.
+          - paragraph [ref=e254]: "Lavoro integrando diversi strumenti e tecniche: la lettura del cielo e il lavoro con le mani, due strade diverse per ascoltarti che puoi scegliere singolarmente o integrate."
+          - paragraph [ref=e255]:
+            - generic [aria-hidden] [ref=e256]: Non
+            - generic [aria-hidden] [ref=e257]: curo
+            - generic [aria-hidden] [ref=e258]: malattie
+            - generic [aria-hidden] [ref=e259]: e
+            - generic [aria-hidden] [ref=e260]: non
+            - generic [aria-hidden] [ref=e261]: prendo
+            - generic [aria-hidden] [ref=e262]: il
+            - generic [aria-hidden] [ref=e263]: posto
+            - generic [aria-hidden] [ref=e264]: del
+            - generic [aria-hidden] [ref=e265]: medico.
+            - generic [aria-hidden] [ref=e266]: Ti
+            - generic [aria-hidden] [ref=e267]: accompagno
+            - generic [aria-hidden] [ref=e268]: a
+            - generic [aria-hidden] [ref=e269]: conoscerti
+            - generic [aria-hidden] [ref=e270]: meglio
+            - generic [aria-hidden] [ref=e271]: e
+            - generic [aria-hidden] [ref=e272]: a
+            - generic [aria-hidden] [ref=e273]: prenderti
+            - generic [aria-hidden] [ref=e274]: cura
+            - generic [aria-hidden] [ref=e275]: del
+            - generic [aria-hidden] [ref=e276]: tuo
+            - generic [aria-hidden] [ref=e277]: equilibrio,
+            - generic [aria-hidden] [ref=e278]: un
+            - generic [aria-hidden] [ref=e279]: passo
+            - generic [aria-hidden] [ref=e280]: alla
+            - generic [aria-hidden] [ref=e281]: volta.
+          - paragraph [ref=e282]: Teresa Venturi
+        - figure [ref=e283]:
+          - generic [ref=e284]: Ritratto in arrivo
+    - region "Il percorso in 3 passi" [ref=e285]:
+      - generic [ref=e286]:
+        - generic [ref=e287]:
+          - heading "Il percorso in 3 passi" [level=2] [ref=e288]
+          - paragraph [ref=e289]: Dal primo messaggio al primo incontro, con i tuoi tempi.
+          - list [ref=e290]:
+            - listitem [ref=e291]:
+              - heading "1. Mi scrivi" [level=3] [ref=e292]
+              - paragraph [ref=e293]:
+                - generic [ref=e294]: "Dal modulo qui sotto o su WhatsApp. Raccontami cosa cerchi: se non sai ancora cosa scegliere, va bene così."
+            - listitem [ref=e295]:
+              - heading "2. Ci conosciamo" [level=3] [ref=e296]
+              - paragraph:
+                - generic: Un primo incontro per conoscerci, focalizzare l'obiettivo e iniziare il cammino.
+            - listitem [ref=e297]:
+              - heading "3. Scegliamo i tempi" [level=3] [ref=e298]
+              - paragraph:
+                - generic: "Un incontro singolo o più appuntamenti: decidiamo passo dopo passo, senza pacchetti da acquistare in anticipo."
+        - generic [ref=e299]:
+          - figure [ref=e300]:
+            - img "Mani che scrivono un messaggio al telefono, con una tazza di tisana sul bracciolo" [ref=e301]
+          - figure [ref=e302]:
+            - img "Due poltrone di lino e un tavolino con due tazze di tisana, nella luce del pomeriggio" [ref=e303]
+          - figure [ref=e304]:
+            - img "Un sentiero tra gli ulivi sopra il lago, nella luce del tramonto" [ref=e305]
+    - region "Incontri ed eventi" [ref=e306]:
+      - generic [ref=e307]:
+        - generic [ref=e308]:
+          - generic [ref=e309]:
+            - heading "Incontri ed eventi" [level=2] [ref=e310]
+            - paragraph [ref=e311]: Serate divulgative aperte a tutti, per riflettere insieme e fare domande. L'ingresso è libero, con prenotazione.
+          - generic [aria-hidden] [ref=e312]:
+            - button [disabled] [ref=e313]: ←
+            - button [disabled] [ref=e314]: →
+        - list [ref=e315]:
+          - listitem [ref=e316]:
+            - link "Locandina delle serate «Uno sguardo sull'eternità» del 19 novembre e 10 dicembre 2026 a Brescia 10 dic Prossimo evento Uno sguardo sull'eternità · ore 20:30 L'anima in viaggio dopo la morte, tradizioni a confronto Brescia, presso Komorebi Dettagli evento" [ref=e317]:
+              - /url: /eventi/l-anima-in-viaggio.html
+              - generic [ref=e318]:
+                - img "Locandina delle serate «Uno sguardo sull'eternità» del 19 novembre e 10 dicembre 2026 a Brescia" [ref=e319]
+                - generic [ref=e320]:
+                  - generic [ref=e321]: "10"
+                  - text: dic
+              - generic [ref=e322]: Prossimo evento
+              - generic [ref=e323]: Uno sguardo sull'eternità · ore 20:30
+              - heading "L'anima in viaggio dopo la morte, tradizioni a confronto" [level=3] [ref=e324]
+              - generic [ref=e325]: Brescia, presso Komorebi
+              - generic [ref=e326]: Dettagli evento
+          - listitem [ref=e327]:
+            - link "Locandina delle serate «Uno sguardo sull'eternità» del 19 novembre e 10 dicembre 2026 a Brescia 19 nov Concluso Uno sguardo sull'eternità · ore 20:30 Il ciclo della vita, il senso del vivere Brescia, presso Komorebi Dettagli evento" [ref=e328]:
+              - /url: /eventi/il-ciclo-della-vita.html
+              - generic [ref=e329]:
+                - img "Locandina delle serate «Uno sguardo sull'eternità» del 19 novembre e 10 dicembre 2026 a Brescia" [ref=e330]
+                - generic [ref=e331]:
+                  - generic [ref=e332]: "19"
+                  - text: nov
+              - generic [ref=e333]: Concluso
+              - generic [ref=e334]: Uno sguardo sull'eternità · ore 20:30
+              - heading "Il ciclo della vita, il senso del vivere" [level=3] [ref=e335]
+              - generic [ref=e336]: Brescia, presso Komorebi
+              - generic [ref=e337]: Dettagli evento
+    - region "Le sedi e le consulenze online" [ref=e338]:
+      - generic [ref=e339]:
+        - generic [ref=e340]:
+          - heading "Le sedi e le consulenze online" [level=2] [ref=e341]
+          - paragraph [ref=e342]: Ricevo tra il lago di Garda, Brescia e la Valle Sabbia, e faccio consulenze anche online.
+        - generic [ref=e343]:
+          - list [ref=e344]:
+            - listitem [ref=e345]:
+              - generic [ref=e346]: Salò
+              - generic [ref=e347]: Indirizzo in arrivo
+            - listitem [ref=e348]:
+              - generic [ref=e349]: Brescia
+              - generic [ref=e350]: Indirizzo in arrivo
+            - listitem [ref=e351]:
+              - generic [ref=e352]: Manerba del Garda
+              - generic [ref=e353]: Studio S. Podavini
+            - listitem [ref=e354]:
+              - generic [ref=e355]: Vestone
+              - generic [ref=e356]: Presso Rigenera
+            - listitem [ref=e357]:
+              - emphasis [ref=e359]: Online
+              - generic [ref=e360]: In videochiamata
+          - img "Un borgo sul lago al mattino, con case color ocra, barche di legno e ulivi" [ref=e362]
+    - region "Domande su consulenze e trattamenti" [ref=e363]:
+      - generic [ref=e364]:
+        - heading "Domande su consulenze e trattamenti" [level=2] [ref=e366]
+        - generic [ref=e367]:
+          - generic [ref=e368]:
+            - heading "Cosa serve per il tema natale?" [level=3] [ref=e369]
+            - paragraph [ref=e370]: Data, ora e luogo di nascita. L'ora la trovi nell'estratto dell'atto di nascita del tuo Comune.
+          - generic [ref=e371]:
+            - heading "La naturopatia sostituisce il medico?" [level=3] [ref=e372]
+            - paragraph [ref=e373]: "No: consulenze e trattamenti non sostituiscono diagnosi e terapie mediche."
+          - generic [ref=e374]:
+            - heading "Posso fare una consulenza online?" [level=3] [ref=e375]
+            - paragraph [ref=e376]: Sì, le consulenze si possono fare anche in videochiamata. I trattamenti solo in sede.
+          - generic [ref=e377]:
+            - heading "Quanto costano consulenze e trattamenti?" [level=3] [ref=e378]
+            - paragraph [ref=e379]: "Dipende da cosa scegli: scrivimi e ti mando tutte le informazioni."
+    - region "Richiesta di informazioni" [ref=e380]:
+      - generic [ref=e382]:
+        - generic [ref=e383]:
+          - generic [ref=e384]:
+            - heading "Richiesta di informazioni" [level=2] [ref=e385]
+            - paragraph [ref=e386]: Scrivimi cosa ti incuriosisce e dove preferisci incontrarci. Ti rispondo io, personalmente.
+          - list [ref=e387]:
+            - listitem [ref=e388]:
+              - link "Scrivimi su WhatsApp →" [ref=e389]:
+                - /url: https://wa.me/393297923353
+            - listitem [ref=e392]:
+              - link "329 792 3353 →" [ref=e393]:
+                - /url: tel:+393297923353
+          - figure [ref=e396]:
+            - img "Un vasetto di fiori di campo e una lettera sul davanzale di una finestra aperta sul lago" [ref=e397]
+        - generic [ref=e398]:
+          - textbox [aria-hidden] [ref=e399]
+          - generic [ref=e400]:
+            - generic [ref=e401]: Nome
+            - textbox "Nome" [ref=e402]
+            - text: "!"
+          - generic [ref=e403]:
+            - generic [ref=e404]: Email
+            - textbox "Email" [ref=e405]
+            - text: "!"
+          - generic [ref=e406]:
+            - generic [ref=e407]: Ti interessa
+            - combobox "Ti interessa" [ref=e408]:
+              - option "Non lo so ancora" [selected]
+              - option "Consulenza Naturopatica"
+              - option "Consulenza Fiori di Bach"
+              - option "Riflessologia plantare"
+              - option "Tecnica Metamorfica"
+              - option "Le 152 manovre del massaggio Ayurvedico"
+              - option "Massaggio del Kerala"
+              - option "Tema Natale"
+              - option "Transiti"
+              - option "Sinastria"
+              - option "Rivoluzione Solare"
+          - generic [ref=e409]:
+            - generic [ref=e410]: Dove preferisci
+            - combobox "Dove preferisci" [ref=e411]:
+              - option "Scegli una sede" [selected]
+              - option "Salò"
+              - option "Brescia"
+              - option "Manerba del Garda"
+              - option "Vestone"
+              - option "Online, solo consulenze"
+            - text: "!"
+          - generic [ref=e412]:
+            - generic [ref=e413]: Messaggio
+            - textbox "Messaggio" [ref=e414]
+            - text: "!"
+          - generic [ref=e415]:
+            - checkbox "Ho letto l' informativa privacy → e accetto di essere ricontattata o ricontattato." [ref=e416]
+            - generic [ref=e417]:
+              - text: Ho letto l'
+              - link "informativa privacy →" [ref=e418]:
+                - /url: /privacy.html
+              - text: e accetto di essere ricontattata o ricontattato.
+            - text: "!"
+          - button "Chiedi informazioni" [ref=e420] [cursor=pointer]
+          - status
+          - paragraph [ref=e421]: Ti rispondo io, di persona. Se hai fretta, scrivimi su WhatsApp.
+  - contentinfo "Regala un momento di benessere" [ref=e422]:
+    - generic [ref=e423]:
+      - link "Regala un momento di benessere Una gift card per un trattamento o una consulenza, a tema Natale, compleanno o classico. Crea una gift card" [ref=e424]:
+        - /url: /gift-card.html
+        - generic [ref=e426]: Gift card
+        - generic [ref=e427]:
+          - generic [ref=e428]: Regala un momento di benessere
+          - generic [ref=e429]: Una gift card per un trattamento o una consulenza, a tema Natale, compleanno o classico.
+        - generic [ref=e430] [cursor=pointer]: Crea una gift card
+      - generic [ref=e431]:
+        - generic [ref=e432]:
+          - generic [ref=e433]:
+            - link "Teresa Venturi" [ref=e434]:
+              - /url: "#top"
+            - paragraph [ref=e435]: Naturopata. Consulenze astrologiche e trattamenti olistici.
+          - generic [ref=e436]:
+            - heading "Servizi" [level=3] [ref=e437]
+            - list [ref=e438]:
+              - listitem [ref=e439]:
+                - link "Trattamenti olistici" [ref=e440]:
+                  - /url: "#servizi"
+              - listitem [ref=e441]:
+                - link "Consulenze astrologiche" [ref=e442]:
+                  - /url: "#servizi"
+              - listitem [ref=e443]:
+                - link "Gift card" [ref=e444]:
+                  - /url: /gift-card.html
+          - generic [ref=e445]:
+            - heading "Informazioni" [level=3] [ref=e446]
+            - list [ref=e447]:
+              - listitem [ref=e448]:
+                - link "Percorso" [ref=e449]:
+                  - /url: "#percorso"
+              - listitem [ref=e450]:
+                - link "Domande" [ref=e451]:
+                  - /url: "#domande"
+              - listitem [ref=e452]:
+                - link "Sedi" [ref=e453]:
+                  - /url: "#sedi"
+          - generic [ref=e454]:
+            - heading "Contatti" [level=3] [ref=e455]
+            - list [ref=e456]:
+              - listitem [ref=e457]:
+                - link "WhatsApp" [ref=e458]:
+                  - /url: https://wa.me/393297923353
+              - listitem [ref=e459]:
+                - link "329 792 3353" [ref=e460]:
+                  - /url: tel:+393297923353
+        - generic [ref=e461]:
+          - link "WhatsApp" [ref=e463]:
+            - /url: https://wa.me/393297923353
+          - generic [ref=e466]:
+            - text: © 2026 Teresa Venturi
+            - link "Privacy" [ref=e467]:
+              - /url: /privacy.html
+          - generic [ref=e468]: Immagini realizzate con intelligenza artificiale
