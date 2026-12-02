@@ -381,3 +381,5 @@
   .gc-code { display: flex; gap: var(--s-2); }
   .gc-code input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
   .gc-code .btn { flex: none; }
+  .footer__private { display: inline-flex; align-items: center; gap: 6px; }
+  .footer__private svg { width: 13px; height: 13px; flex: none; }
