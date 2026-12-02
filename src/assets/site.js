@@ -74,7 +74,7 @@ function prefill(topic, place, message) {
   btns.forEach(b => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.ev * (track.querySelector('.ev-card').offsetWidth + 24), behavior: 'smooth' })));
   track.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 })();
-// gift card: live voucher on a canvas, PNG download, request by WhatsApp
+// gift card: live PREVIEW on a canvas (watermarked, no code); the request goes to Teresa, who issues the real one after payment
 (() => {
   const form = document.querySelector('[data-gift]'); if (!form) return;
   const cv = document.querySelector('.gc-canvas'), ctx = cv.getContext('2d');
@@ -85,8 +85,6 @@ function prefill(topic, place, message) {
     compleanno: { bg: '#f3e1d4', bg2: '#ecd2c2', ink: '#3a2219', soft: '#6f5249', accent: '#a5492f', gold: '#c9952e', hi: 'Buon compleanno', deco: 'confetti' }
   };
   const logo = new Image(); logo.src = '/logo.svg';
-  const code = () => 'TV-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('').replace(/(.{3})/, '$1-');
-  let CODE = code(), issued = null;
   const F = (w, size, it) => `${it ? 'italic ' : ''}${w} ${size}px ${w === 400 && it !== null ? '"Instrument Serif"' : '"Instrument Sans"'}`;
   const serif = (size, it) => `${it ? 'italic ' : ''}400 ${size}px "Instrument Serif", Georgia, serif`;
   const sans = (size, w = 400) => `${w} ${size}px "Instrument Sans", system-ui, sans-serif`;
@@ -141,35 +139,55 @@ function prefill(topic, place, message) {
     const msg = (d.messaggio || '').trim();
     if (msg) { ctx.fillStyle = t.ink; ctx.globalAlpha = .9; ctx.font = serif(28, true); wrap('«' + msg + '»', 840, 3).forEach((l, i) => ctx.fillText(l, 92, (i ? y += 36 : y += 62))); ctx.globalAlpha = 1; }
     const from = (d.mittente || '').trim(); if (from) { ctx.fillStyle = t.soft; ctx.font = sans(22); ctx.fillText('Con affetto, ' + from, 92, Math.max(y + 56, 790)); }
-    // right column: code and details
+    // right column: no code here, the real one comes with Teresa's confirmation
     const bx = 1110, by = 640, bw = 400, bh = 168;
     ctx.fillStyle = t.bg; ctx.globalAlpha = .82; ctx.fillRect(bx, by, bw, bh); ctx.globalAlpha = 1; ctx.strokeStyle = t.gold; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
     ctx.fillStyle = t.soft; ctx.font = sans(13, 500); spaced('CODICE', bx + 28, by + 40, 3);
-    ctx.fillStyle = t.ink; ctx.font = serif(40); ctx.fillText(CODE, bx + 28, by + 86);
+    ctx.fillStyle = t.accent; ctx.font = serif(30, true); ctx.fillText('dopo il pagamento', bx + 28, by + 84);
     ctx.fillStyle = t.soft; ctx.font = sans(15);
-    ctx.fillText(issued ? 'Emessa il ' + issued : 'Anteprima', bx + 28, by + 120);
+    ctx.fillText('Anteprima senza valore', bx + 28, by + 120);
     ctx.fillText('Prenota al ' + TV.tel, bx + 28, by + 145);
+    // watermark across the whole card
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-Math.PI / 9); ctx.fillStyle = t.ink; ctx.globalAlpha = .1; ctx.font = sans(46, 600); ctx.textAlign = 'center';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '6px';
+    for (let r = -4; r <= 4; r++) ctx.fillText('ANTEPRIMA · NON VALIDA · '.repeat(4), (r % 2) * 180, r * 130);
+    ctx.restore(); ctx.textAlign = 'start'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   }
   const upd = () => { form.querySelector('[data-count]').textContent = form.querySelector('#g-msg').value.length; draw(); };
   form.addEventListener('input', upd); form.addEventListener('change', upd);
   logo.onload = draw; (document.fonts ? document.fonts.load('400 40px "Instrument Serif"').then(() => document.fonts.load('italic 400 40px "Instrument Serif"')).then(() => document.fonts.load('500 16px "Instrument Sans"')) : Promise.resolve()).then(draw, draw); draw();
   const done = document.querySelector('[data-gift-done]');
-  form.addEventListener('submit', e => {
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     let ok = true;
-    [['#g-to', v => v.trim().length > 0], ['#g-mail', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]].forEach(([sel, test]) => {
-      const el = form.querySelector(sel), err = form.querySelector(sel + '-err'), bad = !test(el.value); err.hidden = !bad; el.setAttribute('aria-invalid', String(bad)); if (bad && ok) { el.focus(); ok = false; } });
+    [['#g-to', el => el.value.trim().length > 0], ['#g-mail', el => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())],
+     ['#g-buyer', el => el.value.trim().length > 0], ['#g-contact', el => el.value.trim().length >= 6], ['#g-ok', el => el.checked]].forEach(([sel, test]) => {
+      const el = form.querySelector(sel), err = form.querySelector(sel + '-err'), bad = !test(el); err.hidden = !bad; el.setAttribute('aria-invalid', String(bad)); if (bad && ok) { el.focus(); ok = false; } });
     if (!ok) return;
-    CODE = code(); issued = new Date().toLocaleDateString('it-IT'); draw();
-    cv.classList.remove('is-pop'); void cv.offsetWidth; cv.classList.add('is-pop');
     const d = Object.fromEntries(new FormData(form));
-    done.hidden = false; done.querySelector('[data-gift-mail]').textContent = d.email;
-    const msg = `Ciao Teresa, vorrei regalare una gift card.\nCodice: ${CODE}\nTema: ${d.tema}\nRegalo: ${d.regalo}\nPer: ${d.destinatario}${d.mittente ? '\nDa parte di: ' + d.mittente : ''}${d.messaggio ? '\nMessaggio: ' + d.messaggio : ''}\nEmail a cui inviarla: ${d.email}`;
-    done.querySelector('[data-gift-send]').href = WA + encodeURIComponent(msg);
-    cv.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-  });
-  document.querySelector('[data-gift-dl]').addEventListener('click', () => {
-    cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `gift-card-${CODE}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+    const msg = `Ciao Teresa, vorrei regalare una gift card.\nTema: ${d.tema}\nRegalo: ${d.regalo}\nPer: ${d.destinatario}${d.mittente ? '\nDa parte di: ' + d.mittente : ''}${d.messaggio ? '\nMessaggio: ' + d.messaggio : ''}\nEmail a cui inviarla: ${d.email}\nRichiesta di: ${d.richiedente} (${d.contatto})`;
+    const wa = done.querySelector('[data-gift-send]'); wa.href = WA + encodeURIComponent(msg);
+    done.querySelector('[data-gift-mail]').textContent = d.email;
+    const btn = form.querySelector('[type=submit]'), ep = form.dataset.endpoint;
+    let sent = false;
+    if (ep) {
+      btn.disabled = true; btn.textContent = 'Invio in corso…';
+      try {
+        const r = await fetch(ep, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ _subject: 'Richiesta gift card dal sito', richiedente: d.richiedente, contatto: d.contatto, regalo: d.regalo, tema: d.tema,
+            destinatario: d.destinatario, da_parte_di: d.mittente || '', messaggio: d.messaggio || '', email_gift_card: d.email, privacy: 'accettata' }) });
+        sent = r.ok;
+      } catch (err) { sent = false; }
+      btn.disabled = false; btn.textContent = 'Invia la richiesta';
+    }
+    if (!sent) {
+      done.querySelector('[data-gift-title]').textContent = 'Manca solo un passaggio';
+      done.querySelector('[data-gift-text]').textContent = 'Non è stato possibile inviare la richiesta dal sito. Mandamela su WhatsApp con il pulsante qui sotto: il messaggio è già pronto.';
+      wa.textContent = 'Invia la richiesta su WhatsApp'; wa.className = 'btn btn--primary';
+    }
+    done.hidden = false;
+    done.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   });
 })();
 // the path below 1024: the section holds and the steps open in turn as you scroll (tap still works)

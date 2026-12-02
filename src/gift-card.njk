@@ -14,7 +14,7 @@ pageDescription: "Crea una gift card per un trattamento olistico o una consulenz
         <p>{{ home.gift_card.intro }}</p>
       </div>
       <div class="gc-stack">
-        <form class="gc-form" data-gift novalidate>
+        <form class="gc-form" data-gift data-endpoint="{{ site.modulo_endpoint }}" novalidate>
           <fieldset class="gc-themes"><legend>Tema del voucher</legend>
             <label><input type="radio" name="tema" value="generico" checked><span class="sw sw--gen"></span>Classico</label>
             <label><input type="radio" name="tema" value="natale"><span class="sw sw--nat"></span>Natale</label>
@@ -27,13 +27,20 @@ pageDescription: "Crea una gift card per un trattamento olistico o una consulenz
           </div>
           <div class="field"><label for="g-msg">Messaggio <span class="opt">(facoltativo)</span></label><textarea id="g-msg" name="messaggio" rows="3" maxlength="160"></textarea><p class="gc-count"><span data-count>0</span>/160</p></div>
           <div class="field"><label for="g-mail">Email a cui inviare la gift card</label><input id="g-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="g-mail-err"><p class="field__error" id="g-mail-err" hidden>Scrivi un indirizzo email con la @, come nome@esempio.it.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Crea la gift card</button></div>
+          <p class="gc-sub">I tuoi dati, per accordarci sul pagamento</p>
+          <div class="gc-row">
+            <div class="field"><label for="g-buyer">Il tuo nome</label><input id="g-buyer" name="richiedente" type="text" autocomplete="name" maxlength="60" required aria-describedby="g-buyer-err"><p class="field__error" id="g-buyer-err" hidden>Scrivi il tuo nome.</p></div>
+            <div class="field"><label for="g-contact">La tua email o il tuo telefono</label><input id="g-contact" name="contatto" type="text" autocomplete="email" maxlength="80" required aria-describedby="g-contact-err"><p class="field__error" id="g-contact-err" hidden>Scrivi un'email o un numero di telefono per ricontattarti.</p></div>
+          </div>
+          <div class="field field--consent"><input id="g-ok" name="privacy" type="checkbox" required aria-describedby="g-ok-err"><label for="g-ok">Ho letto l'<a class="link" href="/privacy/">informativa privacy</a> e le <a class="link" href="#condizioni" data-open-terms>condizioni</a>.</label><p class="field__error" id="g-ok-err" hidden>Spunta la casella per inviare la richiesta.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Invia la richiesta</button></div>
+          <p class="t-small muted">La gift card ufficiale, con il suo codice, arriva solo dopo il pagamento.</p>
         </form>
         <div class="gc-preview"><canvas class="gc-canvas" width="1600" height="900" role="img" aria-label="Anteprima della gift card"></canvas><p class="gc-note">{{ home.gift_card.nota }} <a href="#condizioni" data-open-terms>Leggi le condizioni</a></p>
         <div class="gc-done" data-gift-done hidden>
-          <p class="gc-done__t">La tua gift card è pronta.</p>
-          <p class="t-small">Inviami la richiesta: ti confermo disponibilità e modalità, poi la spedisco a <b data-gift-mail></b>.</p>
-          <div class="btn-row"><a class="btn btn--primary" href="#" data-gift-send>Invia la richiesta su WhatsApp</a><button class="btn btn--secondary" type="button" data-gift-dl>Scarica il voucher</button></div>
+          <p class="gc-done__t" data-gift-title>Richiesta inviata, grazie!</p>
+          <p class="t-small" data-gift-text>Ti ricontatto io per accordarci sul pagamento. Dopo il pagamento ricevi la gift card ufficiale, con il suo codice, e la invio a <b data-gift-mail></b>.</p>
+          <div class="btn-row"><a class="btn btn--secondary" href="#" data-gift-send>Hai fretta? Scrivimi su WhatsApp</a></div>
         </div>
         </div>
         {% if home.gift_card.condizioni and home.gift_card.condizioni.length %}

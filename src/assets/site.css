@@ -368,3 +368,12 @@
   .gc-terms[open] summary::after { transform: rotate(45deg); }
   .gc-terms ol { margin: var(--s-4) 0 0; padding-left: 1.3em; display: grid; gap: var(--s-2); font-size: 15px; line-height: 1.6; color: var(--p-muted); max-width: 78ch; }
   .footer .footer__col h2 { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin: 0 0 var(--s-4); }
+  /* gift card: dati di chi richiede */
+  .gc-form .gc-sub { grid-column: 1 / -1; margin: var(--s-3) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 22px; }
+  .gc-form .field--consent { grid-column: 1 / -1; }
+  .gc-form .btn-row + .t-small { grid-column: 1 / -1; margin: 0; }
+  .gc-canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .gc-form .field--consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--s-3); align-items: start; font-size: var(--t-small); line-height: 1.5; }
+  .gc-form .field--consent input { width: 24px; height: 24px; margin: 0; accent-color: var(--p-accent); }
+  .gc-form .field--consent .field__error { grid-column: 1 / -1; }
+  .gc-form > .field { align-self: start; }
