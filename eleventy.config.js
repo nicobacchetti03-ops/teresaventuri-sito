@@ -36,6 +36,15 @@ const romeOffset = (w) => {
 };
 const iso = (v) => { const w = wall(v); return w ? `${w.y}-${pad(w.m)}-${pad(w.d)}T${pad(w.h)}:${pad(w.mi)}:00${romeOffset(w)}` : ""; };
 const ts = (v) => +new Date(iso(v));
+// end of an event: the end date (whole day when no time is given) or, without one, its start
+const isoEnd = (start, fine) => {
+  if (!fine) return iso(start);
+  const w = wall(fine); if (!w) return iso(start);
+  const dateOnly = typeof fine === "string" ? !/[T ]\d{1,2}:\d{2}/.test(fine) : (w.h === 0 && w.mi === 0);
+  if (dateOnly) { w.h = 23; w.mi = 59; }
+  return `${w.y}-${pad(w.m)}-${pad(w.d)}T${pad(w.h)}:${pad(w.mi)}:00${romeOffset(w)}`;
+};
+const tsEnd = (d) => +new Date(isoEnd(d.data_ora, d.data_fine));
 const fmt = (v, opts) => { const w = wall(v); return w ? new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", ...opts }).format(new Date(Date.UTC(w.y, w.m - 1, w.d, w.h, w.mi))) : ""; };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -58,6 +67,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("imgh", (p) => (pick(p, 99999) || {}).height || "");
 
   eleventyConfig.addFilter("evIso", iso);
+  eleventyConfig.addFilter("evEnd", isoEnd);
   eleventyConfig.addFilter("evDay", (v) => cap(fmt(v, { weekday: "long", day: "numeric", month: "long", year: "numeric" })));
   eleventyConfig.addFilter("evDayShort", (v) => fmt(v, { day: "numeric", month: "long" }));
   eleventyConfig.addFilter("evYear", (v) => { const w = wall(v); return w ? String(w.y) : ""; });
@@ -77,8 +87,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("eventiOrdinati", (api) => {
     const now = Date.now();
     const all = api.getFilteredByTag("eventi").filter((e) => e.data.nascosto !== true);
-    const up = all.filter((e) => ts(e.data.data_ora) >= now).sort((a, b) => ts(a.data.data_ora) - ts(b.data.data_ora));
-    const past = all.filter((e) => ts(e.data.data_ora) < now).sort((a, b) => ts(b.data.data_ora) - ts(a.data.data_ora));
+    const up = all.filter((e) => tsEnd(e.data) >= now).sort((a, b) => ts(a.data.data_ora) - ts(b.data.data_ora));
+    const past = all.filter((e) => tsEnd(e.data) < now).sort((a, b) => tsEnd(b.data) - tsEnd(a.data));
     return [...up, ...past];
   });
 

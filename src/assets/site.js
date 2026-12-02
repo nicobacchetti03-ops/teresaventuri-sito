@@ -58,11 +58,16 @@ function prefill(topic, place, message) {
 // events: status from the date, arrows on desktop
 (() => {
   const now = Date.now(), cards = [...document.querySelectorAll('.ev-card')];
-  // order again in the browser: upcoming first (nearest first), then past (most recent first)
-  const t = c => +new Date(c.dataset.date), list = cards[0]?.parentElement;
-  if (list) [...cards].sort((a, b) => { const pa = t(a) < now, pb = t(b) < now; return pa !== pb ? (pa ? 1 : -1) : pa ? t(b) - t(a) : t(a) - t(b); }).forEach(c => list.appendChild(c));
-  let next = cards.filter(c => +new Date(c.dataset.date) > now).sort((a, b) => new Date(a.dataset.date) - new Date(b.dataset.date))[0];
-  cards.forEach(c => { const st = c.querySelector('[data-status]'); if (+new Date(c.dataset.date) < now) { c.classList.add('is-past'); st.textContent = 'Concluso'; st.className = 'ev-status is-past'; } else if (c === next) { st.textContent = 'Prossimo evento'; st.className = 'ev-status is-next'; } });
+  // start and end (end = data di fine, or the start when there is none)
+  const t = c => +new Date(c.dataset.date), te = c => +new Date(c.dataset.end || c.dataset.date), list = cards[0]?.parentElement;
+  const isPast = c => te(c) < now, isOn = c => !isPast(c) && t(c) <= now;
+  // order again in the browser: running and upcoming first (nearest first), then past (most recent first)
+  if (list) [...cards].sort((a, b) => { const pa = isPast(a), pb = isPast(b); return pa !== pb ? (pa ? 1 : -1) : pa ? te(b) - te(a) : t(a) - t(b); }).forEach(c => list.appendChild(c));
+  const next = cards.filter(c => t(c) > now).sort((a, b) => t(a) - t(b))[0];
+  cards.forEach(c => { const st = c.querySelector('[data-status]');
+    if (isPast(c)) { c.classList.add('is-past'); st.textContent = 'Concluso'; st.className = 'ev-status is-past'; }
+    else if (isOn(c)) { st.textContent = 'In corso'; st.className = 'ev-status is-next'; }
+    else if (c === next) { st.textContent = 'Prossimo evento'; st.className = 'ev-status is-next'; } });
   const track = document.querySelector('[data-ev-track]'), btns = [...document.querySelectorAll('[data-ev]')];
   if (!track) return;
   const upd = () => { btns[0].disabled = track.scrollLeft < 8; btns[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };

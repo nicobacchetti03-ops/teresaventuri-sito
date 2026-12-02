@@ -33,6 +33,12 @@ content:
         options:
           time: true
           format: "yyyy-MM-dd'T'HH:mm"
+      - name: data_fine
+        label: Data di fine (facoltativa)
+        description: Per corsi e percorsi su più giorni. L'evento resta «In corso» fino a questa data e poi diventa «Concluso». Vuoto = evento di una sera.
+        type: date
+        options:
+          format: "yyyy-MM-dd"
       - name: periodo
         label: Periodo (facoltativo)
         description: Per corsi e percorsi su più giorni, ad esempio «Febbraio – marzo 2026». Se compilato, sostituisce la data sul sito; la data sopra serve solo per l'ordine.

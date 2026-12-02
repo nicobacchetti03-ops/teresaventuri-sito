@@ -52,7 +52,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 
 </style>
 <style>.desc p { margin: 0 0 1em; } .desc :last-child { margin-bottom: 0; } .other a.card + a.card { margin-top: 4px; }</style>
 <script type="application/ld+json">{{ {
-  "@context": "https://schema.org", "@type": "Event", "name": titolo, "startDate": data_ora | evIso,
+  "@context": "https://schema.org", "@type": "Event", "name": titolo, "startDate": data_ora | evIso, "endDate": data_ora | evEnd(data_fine),
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
   "location": { "@type": "Place", "name": luogo, "address": { "@type": "PostalAddress", "streetAddress": indirizzo, "addressLocality": citta, "addressCountry": "IT" } },
   "image": [ site.dominio + (locandina | img(1200)) ],
@@ -64,7 +64,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 
   <a class="brand" href="/"><img src="/logo.svg" alt="" width="40" height="40">{{ site.nome }}</a>
   <a class="back link" href="/#eventi">Tutti gli eventi</a>
 </div></header>
-<main class="ev-page" data-start="{{ data_ora | evIso }}">
+<main class="ev-page" data-start="{{ data_ora | evIso }}" data-end="{{ data_ora | evEnd(data_fine) }}">
   <div class="wrap ev-grid">
     {% if locandina %}<figure class="poster"><img src="{{ locandina | img(1200) }}" alt="{{ locandina_alt }}" width="{{ locandina | imgw }}" height="{{ locandina | imgh }}"></figure>{% endif %}
     <div>
@@ -97,7 +97,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 
       {% if altri.length %}
       <section class="other" aria-labelledby="other-h">
         <h2 id="other-h">{{ "Altri eventi" if altri.length > 1 else "Un altro evento" }}</h2>
-        {% for o in altri %}<a class="card" href="{{ o.url }}">{% if o.data.locandina %}<img src="{{ o.data.locandina | img(600) }}" alt="">{% endif %}<span><span class="small" data-other-status data-start="{{ o.data.data_ora | evIso }}">{% if o.data.periodo %}{{ o.data.periodo }}{% else %}{{ o.data.data_ora | evDay }} · {{ o.data.data_ora | evTime }}{% endif %}</span><span class="t">{{ o.data.titolo }}</span></span></a>
+        {% for o in altri %}<a class="card" href="{{ o.url }}">{% if o.data.locandina %}<img src="{{ o.data.locandina | img(600) }}" alt="">{% endif %}<span><span class="small" data-other-status data-start="{{ o.data.data_ora | evIso }}" data-end="{{ o.data.data_ora | evEnd(o.data.data_fine) }}">{% if o.data.periodo %}{{ o.data.periodo }}{% else %}{{ o.data.data_ora | evDay }} · {{ o.data.data_ora | evTime }}{% endif %}</span><span class="t">{{ o.data.titolo }}</span></span></a>
         {% endfor %}
       </section>
       {% endif %}
@@ -107,10 +107,11 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 
 <footer class="ev-foot"><div class="wrap"><span>© {{ build.year }} {{ site.nome }}, {{ site.professione }}</span><a href="/">Torna al sito</a></div></footer>
 <script>
 (() => {
-  const main = document.querySelector('[data-start]'), past = +new Date(main.dataset.start) < Date.now();
+  const main = document.querySelector('main[data-start]'), now = Date.now(), past = +new Date(main.dataset.end || main.dataset.start) < now;
   const chip = document.querySelector('[data-chip]');
+  if (!past && +new Date(main.dataset.start) <= now) chip.textContent = 'In corso';
   if (past) { chip.textContent = 'Evento concluso'; chip.classList.add('is-past'); document.querySelectorAll('[data-open]').forEach(n => n.hidden = true); document.querySelector('[data-closed]').hidden = false; }
-  document.querySelectorAll('[data-other-status]').forEach(o => { if (+new Date(o.dataset.start) < Date.now()) o.textContent += ' · concluso'; });
+  document.querySelectorAll('[data-other-status]').forEach(o => { if (+new Date(o.dataset.end || o.dataset.start) < now) o.textContent += ' · concluso'; });
   const E = {{ { s: data_ora | ics, e: data_ora | ics(durata_ore or 2), t: titolo, l: dove, d: (('Serate «' + serie + '» presentate da ' + presenta + '. ') if serie else '') + (ingresso or '') + '. Prenotazione al ' + site.telefono + '.' } | json | safe }};
   const esc = v => String(v).replace(/[\\,;]/g, m => '\\' + m);
   document.querySelector('[data-ics]')?.addEventListener('click', () => {

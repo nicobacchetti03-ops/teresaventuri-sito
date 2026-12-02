@@ -1,6 +1,7 @@
 ---
 titolo: "Astrologia evolutiva"
 data_ora: "2026-02-01T18:00"
+data_fine: "2026-03-31"
 periodo: "Febbraio – marzo 2026"
 orario: "Calendario concordato con gli interessati"
 durata_ore: 2

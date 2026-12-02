@@ -139,7 +139,7 @@ showBanner: true
       </div>
       <ul class="ev-track" data-ev-track>
         {% for e in collections.eventiOrdinati %}
-          <li class="ev-card" data-date="{{ e.data.data_ora | evIso }}">
+          <li class="ev-card" data-date="{{ e.data.data_ora | evIso }}" data-end="{{ e.data.data_ora | evEnd(e.data.data_fine) }}">
             <a href="{{ e.url }}">
               <div class="ev-card__img">{% if e.data.locandina %}<img src="{{ e.data.locandina | img(600) }}" alt="{{ e.data.locandina_alt }}" loading="lazy" width="{{ e.data.locandina | imgw }}" height="{{ e.data.locandina | imgh }}">{% endif %}<span class="ev-date">{% if e.data.periodo %}<b>{{ e.data.data_ora | evMon }}</b>{{ e.data.data_ora | evYear }}{% else %}<b>{{ e.data.data_ora | evNum }}</b>{{ e.data.data_ora | evMon }} {{ e.data.data_ora | evYear }}{% endif %}</span></div>
               <span class="ev-status" data-status></span>
