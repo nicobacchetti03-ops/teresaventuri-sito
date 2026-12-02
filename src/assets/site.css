@@ -383,3 +383,8 @@
   .gc-code .btn { flex: none; }
   .footer__private { display: inline-flex; align-items: center; gap: 6px; }
   .footer__private svg { width: 13px; height: 13px; flex: none; }
+  /* barra azioni su telefono: spazio uguale sopra e sotto i pulsanti */
+  @media (max-width: 639px) {
+    :root:has(> body > nav.actionbar) { --bar: calc(81px + env(safe-area-inset-bottom)); }
+    .actionbar { height: calc(81px + env(safe-area-inset-bottom)); padding: 16px var(--gut) calc(16px + env(safe-area-inset-bottom)); align-items: center; }
+  }
