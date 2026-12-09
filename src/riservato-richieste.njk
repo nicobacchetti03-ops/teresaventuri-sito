@@ -1,0 +1,23 @@
+---
+layout: base.njk
+eleventyExcludeFromCollections: true
+noindex: true
+rvScript: true
+pageTitle: "Richieste ricevute · Area riservata"
+---
+  <section class="section rv-page" aria-labelledby="rq-h" data-rv-richieste>
+    <div class="wrap">
+      <div class="section-head">
+        <p><a class="rv-back" href="/riservato/">← Area riservata</a></p>
+        <h1 id="rq-h">Richieste ricevute</h1>
+        <p>Ogni messaggio inviato dal sito finisce qui, oltre che nella tua email. Quando hai risposto, segnalo come gestito; archivia quello che non ti serve più. Elimina per sempre se la persona te lo chiede.</p>
+      </div>
+      <div class="rv-tabs" role="group" aria-label="Mostra">
+        <button type="button" class="rv-tab" data-filter="nuova" aria-pressed="true">Da gestire</button>
+        <button type="button" class="rv-tab" data-filter="gestita" aria-pressed="false">Gestite</button>
+        <button type="button" class="rv-tab" data-filter="archiviata" aria-pressed="false">Archiviate</button>
+      </div>
+      <p class="rv-status" data-status role="status"></p>
+      <div class="rv-list" data-list></div>
+    </div>
+  </section>

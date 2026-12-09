@@ -37,12 +37,12 @@ I dati non vengono usati per newsletter, pubblicità o profilazione e non vengon
 
 Per far funzionare il sito ci appoggiamo ad alcuni fornitori, che trattano i dati solo per il servizio richiesto:
 
-- **Cloudflare, Inc.** (ospitalità e sicurezza del sito, invio dei messaggi del modulo di contatto e delle richieste di gift card, verifica antispam dei moduli con Cloudflare Turnstile, statistiche anonime di visita, inoltro delle email). Cloudflare aderisce all'EU-U.S. Data Privacy Framework.
+- **Cloudflare, Inc.** (ospitalità e sicurezza del sito, invio dei messaggi del modulo di contatto e delle richieste di gift card e loro archivio, registro delle gift card emesse, verifica antispam dei moduli con Cloudflare Turnstile, statistiche anonime di visita, inoltro delle email). Cloudflare aderisce all'EU-U.S. Data Privacy Framework.
 - **WhatsApp (Meta Platforms Ireland Ltd.)**, solo se scegli di scriverci su WhatsApp, secondo l'informativa di WhatsApp.
 
 ## Per quanto tempo
 
-- Le richieste di informazioni che non diventano un appuntamento vengono cancellate entro **12 mesi** dall'ultimo contatto.
+- Le richieste inviate dal sito restano nell'archivio riservato per al massimo **12 mesi** e poi vengono cancellate in automatico; puoi chiederne la cancellazione prima in qualsiasi momento.
 - I dati delle gift card vengono conservati fino alla scadenza della gift card e, se c'è un pagamento, per il tempo richiesto dalle norme fiscali (10 anni).
 - I dati di navigazione vengono conservati dai fornitori per il tempo necessario alla sicurezza del servizio.
 

@@ -403,3 +403,50 @@
   @media (max-width: 899px) { .rv-grid { grid-template-columns: 1fr; } }
 
 .cf-turnstile{grid-column:1/-1;max-width:400px}.cf-turnstile:empty{display:none}.gc-verify{color:var(--ink,#2b1d17);font-size:.95rem;margin:0 0 .75rem}
+
+/* Area riservata: archivio e registro */
+.rv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 899px) { .rv-grid { grid-template-columns: 1fr; } }
+.rv-count { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 3px 10px; border-radius: 999px; background: var(--p-accent); color: #fff; font-family: var(--font-text); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.rv-count[hidden] { display: none; }
+.rv-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-4); }
+.rv-tab { font: inherit; font-size: 15px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fffaf2; color: var(--p-ink); cursor: pointer; }
+.rv-tab[aria-pressed="true"] { background: var(--p-ink); border-color: var(--p-ink); color: #fff; }
+.rv-tab:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.rv-status { color: var(--p-muted); min-height: 1.5em; margin: 0 0 var(--s-4); }
+.rv-list { display: grid; gap: var(--s-4); }
+.rv-item { padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: #fffaf2; display: grid; gap: var(--s-3); }
+.rv-item.is-new { border-color: var(--gold); box-shadow: inset 4px 0 0 var(--gold); }
+.rv-item__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--p-muted); font-size: 14px; }
+.rv-item__t { font-family: var(--font-display); font-size: 26px; line-height: 1.2; margin: 0; }
+.rv-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--p-surface); color: var(--p-ink); }
+.rv-badge--gift { background: #f6e3c2; color: #6b4304; }
+.rv-badge--nuova { background: var(--p-accent); color: #fff; }
+.rv-badge--valida { background: #dcebd6; color: #2d5a22; }
+.rv-badge--usata, .rv-badge--archiviata { background: #e9e2d8; color: #5b4f46; }
+.rv-badge--annullata, .rv-badge--scaduta { background: #f3d9d3; color: #8a2a17; }
+.rv-warn { color: #8a2a17; font-weight: 600; }
+.rv-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 15px; }
+.rv-dl dt { color: var(--p-muted); }
+.rv-dl dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-2); }
+.rv-del { background: none; border: 0; color: #8a2a17; font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 8px 6px; }
+.rv-del[data-sure] { font-weight: 600; }
+.rv-code { font-family: var(--font-display); font-size: 24px; color: var(--p-ink); letter-spacing: .02em; }
+.rv-verify { padding: var(--s-5); border-radius: var(--r-lg); background: var(--p-surface); display: grid; gap: 10px; max-width: 640px; }
+.rv-verify label { font-weight: 600; }
+.rv-verify__row { display: flex; gap: 10px; }
+.rv-verify__row input { flex: 1; min-width: 0; font: inherit; font-size: 20px; letter-spacing: .06em; text-transform: uppercase; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md, 10px); background: #fff; }
+.rv-verify__out { max-width: 640px; margin: var(--s-4) 0 var(--s-7); }
+.rv-verify__out:empty { margin: 0 0 var(--s-7); }
+.rv-msg { margin: 0; font-size: 17px; }
+.rv-msg--ok { color: #2d5a22; font-weight: 600; }
+.rv-msg--bad { color: #8a2a17; font-weight: 600; }
+.rv-registro-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); }
+.rv-registro-head h2 { font-family: var(--font-display); font-size: 32px; margin: 0; }
+.rv-registro-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.rv-registro-tools input { font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; min-width: 240px; }
+@media (max-width: 640px) { .rv-dl { grid-template-columns: 1fr; gap: 2px; } .rv-dl dd { margin-bottom: 6px; } .rv-verify__row { flex-direction: column; } .rv-registro-tools input { min-width: 0; width: 100%; } }
+.rv-back { display: inline-flex; align-items: center; gap: 6px; color: var(--p-accent); font-weight: 500; text-decoration: none; }
+.rv-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rv-item { min-width: 0; }

@@ -109,5 +109,6 @@ TV.S = { {% for s in servizi %}{{ s | key | json | safe }}: [{{ s.nome | json | 
 <script type="module" src="/assets/system.js?v={{ build.v }}"></script>
 <script type="module" src="/assets/motion/motion.js?v={{ build.v }}"></script>
 <script type="module" src="/assets/layout/layout.js?v={{ build.v }}"></script>
+{% if rvScript %}<script type="module" src="/assets/riservato.js?v={{ build.v }}"></script>{% endif %}
 </body>
 </html>

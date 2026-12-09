@@ -1,0 +1,34 @@
+---
+layout: base.njk
+eleventyExcludeFromCollections: true
+noindex: true
+rvScript: true
+pageTitle: "Registro gift card · Area riservata"
+---
+  <section class="section rv-page" aria-labelledby="rg-h" data-rv-registro>
+    <div class="wrap">
+      <div class="section-head">
+        <p><a class="rv-back" href="/riservato/">← Area riservata</a></p>
+        <h1 id="rg-h">Registro gift card</h1>
+        <p>Tutte le gift card emesse dallo strumento, con il loro stato. Quando qualcuno si presenta con una gift card, scrivi il codice qui sotto: vedi subito se è valida e la segni come usata.</p>
+      </div>
+      <form class="rv-verify" data-verify novalidate>
+        <label for="rv-code">Verifica un codice</label>
+        <div class="rv-verify__row">
+          <input id="rv-code" name="codice" type="text" placeholder="TV-ABC-123" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn btn--primary" type="submit">Verifica</button>
+        </div>
+      </form>
+      <div class="rv-verify__out" data-verify-out aria-live="polite"></div>
+      <div class="rv-registro-head">
+        <h2>Tutte le gift card</h2>
+        <div class="rv-registro-tools">
+          <label class="sr-only" for="rv-search">Cerca</label>
+          <input id="rv-search" type="search" data-search placeholder="Cerca per codice o nome">
+          <a class="btn btn--secondary btn--sm" href="/riservato/gift-card/">Emetti una gift card</a>
+        </div>
+      </div>
+      <p class="rv-status" data-status role="status"></p>
+      <div class="rv-list" data-list></div>
+    </div>
+  </section>

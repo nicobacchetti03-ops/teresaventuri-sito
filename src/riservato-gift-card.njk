@@ -1,5 +1,4 @@
 ---
-turnstile: true
 layout: base.njk
 eleventyExcludeFromCollections: true
 noindex: true
@@ -8,12 +7,12 @@ pageTitle: "Emetti una gift card · Area riservata"
   <section class="section gc-page" id="gift-card" aria-labelledby="gift-h">
     <div class="wrap">
       <div class="section-head">
-        <p><a class="link" href="/riservato/">← Area riservata</a></p>
+        <p><a class="rv-back" href="/riservato/">← Area riservata</a></p>
         <h1 id="gift-h">Emetti una gift card</h1>
         <p>Area riservata a Teresa. Usala solo dopo aver ricevuto il pagamento: compila i dati, controlla l'anteprima e scarica la gift card da inviare all'email indicata nella richiesta.</p>
       </div>
       <div class="gc-stack">
-        <form class="gc-form" data-gift data-mode="issue" data-endpoint="{{ site.modulo_endpoint }}" novalidate>
+        <form class="gc-form" data-gift data-mode="issue" data-endpoint="/riservato/api/giftcard" novalidate>
           <fieldset class="gc-themes"><legend>Tema della gift card</legend>
             <label><input type="radio" name="tema" value="generico" checked><span class="sw sw--gen"></span>Classico</label>
             <label><input type="radio" name="tema" value="natale"><span class="sw sw--nat"></span>Natale</label>
@@ -34,9 +33,8 @@ pageTitle: "Emetti una gift card · Area riservata"
             <div class="field"><label for="g-issued">Data di emissione</label><input id="g-issued" name="emissione" type="date" required></div>
             <div class="field"><label for="g-until">Valida fino al</label><input id="g-until" name="scadenza" type="date" required></div>
           </div>
-          <div class="cf-turnstile" data-sitekey="{{ site.turnstile_sitekey }}" data-appearance="interaction-only" data-theme="light" data-size="flexible" data-language="it"></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Scarica la gift card</button></div>
-          <p class="t-small muted">Scaricando, la gift card viene registrata: ricevi un'email con codice, destinatario e scadenza, da conservare come registro.</p>
+          <p class="t-small muted">Scaricando, la gift card viene salvata nel <a class="link" href="/riservato/registro/">Registro gift card</a> e ricevi un'email di riepilogo. Il codice è sempre unico.</p>
         </form>
         <div class="gc-preview"><canvas class="gc-canvas" width="1600" height="900" role="img" aria-label="Gift card da emettere"></canvas>
         <div class="gc-done" data-gift-done hidden>
