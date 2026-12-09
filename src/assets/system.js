@@ -301,6 +301,7 @@ function forms() {
         clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.');
       } finally {
         if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+        const ts = form.querySelector('.cf-turnstile'); if (ts && window.turnstile) try { window.turnstile.reset(ts); } catch (x) {}
       }
     });
   });

@@ -14,6 +14,7 @@
   "gift_card_attiva": true,
   "footer_descrizione": "Naturopata. Consulenze astrologiche e trattamenti olistici.",
   "crediti_immagini": "Immagini realizzate con intelligenza artificiale",
-  "modulo_endpoint": "https://formspree.io/f/mqpqwrlb",
-  "dominio": "https://teresaventuri.it"
+  "modulo_endpoint": "https://teresaventuri.it/api/modulo",
+  "dominio": "https://teresaventuri.it",
+  "turnstile_sitekey": "0x4AAAAAAGneYn3S4OhRoLZq"
 }

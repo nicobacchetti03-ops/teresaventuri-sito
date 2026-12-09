@@ -37,8 +37,7 @@ I dati non vengono usati per newsletter, pubblicità o profilazione e non vengon
 
 Per far funzionare il sito ci appoggiamo ad alcuni fornitori, che trattano i dati solo per il servizio richiesto:
 
-- **Cloudflare, Inc.** (ospitalità e sicurezza del sito, statistiche anonime di visita, inoltro delle email). Cloudflare aderisce all'EU-U.S. Data Privacy Framework.
-- **Formspree, Inc.** (ricezione dei messaggi inviati con il modulo di contatto e inoltro via email). I dati possono essere trattati negli Stati Uniti, con le garanzie previste dagli articoli 44 e seguenti del GDPR.
+- **Cloudflare, Inc.** (ospitalità e sicurezza del sito, invio dei messaggi del modulo di contatto e delle richieste di gift card, verifica antispam dei moduli con Cloudflare Turnstile, statistiche anonime di visita, inoltro delle email). Cloudflare aderisce all'EU-U.S. Data Privacy Framework.
 - **WhatsApp (Meta Platforms Ireland Ltd.)**, solo se scegli di scriverci su WhatsApp, secondo l'informativa di WhatsApp.
 
 ## Per quanto tempo

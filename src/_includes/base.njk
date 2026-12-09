@@ -18,6 +18,7 @@
 <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js?v={{ build.v }}">
 <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js?v={{ build.v }}">{% endif %}
 {{ headExtra | safe }}
+{% if turnstile and site.turnstile_sitekey %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
 </head>
 <body>
 {%- set h = "" if isHome else "/" -%}

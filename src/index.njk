@@ -2,6 +2,7 @@
 layout: base.njk
 permalink: /index.html
 isHome: true
+turnstile: true
 showBanner: true
 ---
 {% from "icons.njk" import wa, tel %}
@@ -198,7 +199,7 @@ showBanner: true
           </ul>
           <figure class="side-photo"><img src="{{ home.contatti.immagine | img(1200) }}" alt="{{ home.contatti.alt }}" loading="lazy"></figure>
         </div>
-        <form class="form span-6 start-7" action="{{ site.modulo_endpoint or ('mailto:' + (site.email or 'info@teresaventuri.it')) }}" method="post"{% if not site.modulo_endpoint %} enctype="text/plain"{% endif %} data-endpoint="{{ site.modulo_endpoint }}" data-sent="{{ home.contatti.messaggio_inviato }}" novalidate>
+        <form class="form span-6 start-7" action="{{ site.modulo_endpoint or ('mailto:' + (site.email or 'info@teresaventuri.it')) }}" method="post"{% if not site.modulo_endpoint %} enctype="text/plain"{% endif %} data-endpoint="{{ site.modulo_endpoint }}" data-sent="{{ home.contatti.messaggio_inviato }}" data-sending="Invio in corso…" data-failed="Non inviato: controlla la connessione e riprova, oppure scrivimi su WhatsApp." novalidate>
           <input type="hidden" name="_subject" value="Richiesta dal sito">
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <div class="field"><label for="f-name">Nome</label>
@@ -221,6 +222,7 @@ showBanner: true
             <p class="field__error" id="f-msg-err" hidden>Scrivi due righe su cosa ti interessa.</p></div>
           <div class="field field--full field--consent"><input id="f-ok" name="privacy" type="checkbox" required aria-describedby="f-ok-err"><label for="f-ok">Ho letto l'<a class="link" href="/privacy/">informativa privacy</a> e accetto di essere ricontattata o ricontattato.</label>
             <p class="field__error" id="f-ok-err" hidden>Spunta la casella per inviare la richiesta.</p></div>
+          <div class="cf-turnstile" data-sitekey="{{ site.turnstile_sitekey }}" data-appearance="interaction-only" data-language="it"></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Chiedi informazioni</button></div>
           <p class="form__status" role="status" data-form-status></p>
           <p class="t-small muted">Ti rispondo io, di persona. Se hai fretta, scrivimi su WhatsApp.</p>
