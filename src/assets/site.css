@@ -401,3 +401,5 @@
   .rv-go { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-2); color: var(--p-accent); font-weight: 500; }
   .rv-go svg { width: 12px; height: 12px; }
   @media (max-width: 899px) { .rv-grid { grid-template-columns: 1fr; } }
+
+.cf-turnstile{grid-column:1/-1;max-width:400px}.cf-turnstile:empty{display:none}.gc-verify{color:var(--ink,#2b1d17);font-size:.95rem;margin:0 0 .75rem}

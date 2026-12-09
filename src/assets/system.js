@@ -1,3 +1,9 @@
+/* Turnstile: wait briefly for the anti-spam token before sending (empty string if the visitor must still tick it). */
+window.tsToken = async function (form) {
+  const box = form.querySelector('.cf-turnstile'); if (!box) return 'none';
+  for (let i = 0; i < 40; i++) { const v = (form.querySelector('[name="cf-turnstile-response"]') || {}).value || ''; if (v) return v; await new Promise(r => setTimeout(r, 200)); }
+  return '';
+};
 /*
   taste-skill system.js - the page behaviour every build shares. Load it once, at the end of <body>:
     <script type="module" src="assets/system.js"></script>
@@ -290,6 +296,7 @@ function forms() {
       const endpoint = (form.dataset.endpoint || '').trim();
       if (!/^https?:\/\//.test(endpoint) && !endpoint.startsWith('/')) return;
       e.preventDefault();
+      if (!(await window.tsToken(form))) { say(form.dataset.verify || 'Conferma la verifica anti-spam qui sopra, poi invia di nuovo.'); return; }
       const button = form.querySelector('[type="submit"]');
       const wait = setTimeout(() => say(form.dataset.sending || 'Sending'), 300);
       if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }

@@ -179,9 +179,11 @@ function prefill(topic, place, message) {
       const to = form.querySelector('#g-to'), err = form.querySelector('#g-to-err'), bad = !to.value.trim(); err.hidden = !bad; to.setAttribute('aria-invalid', String(bad)); if (bad) { to.focus(); return; }
       draw(); const d = Object.fromEntries(new FormData(form));
       cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `gift-card-${d.codice}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+      const tok = window.tsToken ? await window.tsToken(form) : 'none';
       let logged = false;
+      if (!tok) { done.querySelector('[data-gift-text]').textContent = 'Conferma la verifica anti-spam qui sopra (serve per il registro email), poi premi di nuovo.'; done.hidden = false; return; }
       if (form.dataset.endpoint) { try { const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 'cf-turnstile-response': d['cf-turnstile-response'] || '', _subject: `Gift card emessa ${d.codice}`, codice: d.codice, valida_per: d.regalo, destinatario: d.destinatario, da_parte_di: d.mittente || '', acquistata_da: d.richiedente || '', emessa_il: itDate(d.emissione), valida_fino_al: itDate(d.scadenza), tema: d.tema }) }); logged = r.ok; } catch (x) {} }
+        body: JSON.stringify({ 'cf-turnstile-response': (new FormData(form).get('cf-turnstile-response') || ''), _subject: `Gift card emessa ${d.codice}`, codice: d.codice, valida_per: d.regalo, destinatario: d.destinatario, da_parte_di: d.mittente || '', acquistata_da: d.richiedente || '', emessa_il: itDate(d.emissione), valida_fino_al: itDate(d.scadenza), tema: d.tema }) }); logged = r.ok; } catch (x) {} }
       try { window.turnstile && window.turnstile.reset(form.querySelector('.cf-turnstile')); } catch (x) {}
       done.querySelector('[data-gift-text]').textContent = `Gift card ${d.codice} per ${d.destinatario} scaricata. ` + (logged ? 'Ti è arrivata anche un\'email di registro con tutti i dati.' : 'Attenzione: il registro via email non è partito, annota il codice.') + ' Per la prossima premi «Nuovo codice».';
       done.hidden = false; return;
@@ -197,11 +199,16 @@ function prefill(topic, place, message) {
     done.querySelector('[data-gift-mail]').textContent = d.email;
     const btn = form.querySelector('[type=submit]'), ep = form.dataset.endpoint;
     let sent = false;
+    if (ep && window.tsToken && !(await window.tsToken(form))) {
+      const v = form.querySelector('.gc-verify') || Object.assign(document.createElement('p'), { className: 'gc-verify', role: 'status' });
+      v.textContent = 'Conferma la verifica anti-spam qui sopra, poi premi di nuovo «Invia la richiesta».'; btn.before(v); return;
+    }
+    form.querySelector('.gc-verify')?.remove();
     if (ep) {
       btn.disabled = true; btn.textContent = 'Invio in corso…';
       try {
         const r = await fetch(ep, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 'cf-turnstile-response': d['cf-turnstile-response'] || '', _subject: 'Richiesta gift card dal sito', richiedente: d.richiedente, contatto: d.contatto, regalo: d.regalo, tema: d.tema,
+          body: JSON.stringify({ 'cf-turnstile-response': (new FormData(form).get('cf-turnstile-response') || ''), _subject: 'Richiesta gift card dal sito', richiedente: d.richiedente, contatto: d.contatto, regalo: d.regalo, tema: d.tema,
             destinatario: d.destinatario, da_parte_di: d.mittente || '', messaggio: d.messaggio || '', email_gift_card: d.email, privacy: 'accettata' }) });
         sent = r.ok;
       } catch (err) { sent = false; }

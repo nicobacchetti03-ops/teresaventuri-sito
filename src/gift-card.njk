@@ -34,7 +34,7 @@ pageDescription: "Crea una gift card per un trattamento olistico o una consulenz
             <div class="field"><label for="g-contact">La tua email o il tuo telefono</label><input id="g-contact" name="contatto" type="text" autocomplete="email" maxlength="80" required aria-describedby="g-contact-err"><p class="field__error" id="g-contact-err" hidden>Scrivi un'email o un numero di telefono per ricontattarti.</p></div>
           </div>
           <div class="field field--consent"><input id="g-ok" name="privacy" type="checkbox" required aria-describedby="g-ok-err"><label for="g-ok">Ho letto l'<a class="link" href="/privacy/">informativa privacy</a> e le <a class="link" href="#condizioni" data-open-terms>condizioni</a>.</label><p class="field__error" id="g-ok-err" hidden>Spunta la casella per inviare la richiesta.</p></div>
-          <div class="cf-turnstile" data-sitekey="{{ site.turnstile_sitekey }}" data-appearance="interaction-only" data-language="it"></div>
+          <div class="cf-turnstile" data-sitekey="{{ site.turnstile_sitekey }}" data-appearance="interaction-only" data-theme="light" data-size="flexible" data-language="it"></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Invia la richiesta</button></div>
           <p class="t-small muted">La gift card ufficiale, con il suo codice, arriva solo dopo il pagamento.</p>
         </form>
