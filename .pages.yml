@@ -170,6 +170,56 @@ content:
         description: Spunta solo per le consulenze in videochiamata.
         type: boolean
 
+  - name: recensioni
+    label: Recensioni
+    type: file
+    path: src/_data/recensioni.json
+    format: json
+    fields:
+      - name: attiva
+        label: Mostra la sezione Recensioni
+        type: boolean
+        description: Togli la spunta per nascondere la sezione dal sito.
+      - name: titolo
+        label: Titolo della sezione
+        type: string
+      - name: voto_medio
+        label: Voto medio su Google
+        type: number
+        description: Copialo dalla scheda Google, ad esempio 4.9 (con il punto).
+      - name: numero_recensioni
+        label: Numero di recensioni su Google
+        type: number
+      - name: link_scheda
+        label: Link "Leggi tutte su Google"
+        type: string
+        description: Link alla scheda Google di Teresa.
+      - name: link_lascia_recensione
+        label: Link "Lascia una recensione"
+        type: string
+        description: Dalla scheda Google, "Chiedi recensioni" → copia il link. Se è vuoto il pulsante non compare.
+      - name: elenco
+        label: Recensioni da mostrare
+        type: object
+        list: true
+        description: Copia le recensioni da Google così come sono, senza modificarle. Ne bastano 3-4, le più recenti in alto.
+        fields:
+          - name: nome
+            label: Nome (anche solo nome e iniziale)
+            type: string
+            required: true
+          - name: stelle
+            label: Stelle (da 1 a 5)
+            type: number
+            required: true
+          - name: data
+            label: Data della recensione
+            type: date
+          - name: testo
+            label: Testo della recensione
+            type: text
+            required: true
+
   - name: faq
     label: Domande frequenti
     type: file

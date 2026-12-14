@@ -66,6 +66,8 @@ export default function (eleventyConfig) {
     if (!list || !list.length) return null;
     return list.find((x) => x.width >= w) || list[list.length - 1];
   };
+  eleventyConfig.addFilter("num1", n => Number(n || 0).toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  eleventyConfig.addFilter("revDate", d => { const m = String(d || "").match(/(\d{4})-(\d{2})/); if (!m) return ""; const mesi = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]; return mesi[+m[2] - 1] + " " + m[1]; });
   eleventyConfig.addFilter("img", (p, w) => (pick(p, w) || { url: p }).url);
   eleventyConfig.addFilter("ogimg", (p) => { let k = String(p || ""); try { k = decodeURI(k); } catch {} return (OG.get(k) || {}).url || ""; });
   eleventyConfig.addFilter("imgw", (p) => (pick(p, 99999) || {}).width || "");

@@ -450,3 +450,23 @@
 .rv-back { display: inline-flex; align-items: center; gap: 6px; color: var(--p-accent); font-weight: 500; text-decoration: none; }
 .rv-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .rv-item { min-width: 0; }
+
+/* Recensioni */
+.rev-summary h2 { margin: 0 0 var(--s-4); }
+.rev-score { display: flex; align-items: center; gap: 14px; margin: 0; }
+.rev-score__n { font-family: var(--font-display); font-size: 72px; line-height: 1; color: var(--p-ink); }
+.rev-stars { display: inline-flex; gap: 3px; color: var(--gold); }
+.rev-star svg { width: 24px; height: 24px; display: block; fill: currentColor; }
+.rev-star.is-off { color: var(--line); }
+.rev-stars--sm .rev-star svg { width: 18px; height: 18px; }
+.rev-count { color: var(--p-muted); margin: 8px 0 var(--s-5); }
+.rev-actions { flex-wrap: wrap; }
+.rev-list { display: grid; gap: var(--s-4); }
+.rev-card { margin: 0; padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-surface); display: grid; gap: var(--s-3); }
+.rev-card blockquote { margin: 0; }
+.rev-card blockquote p { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.3; color: var(--p-ink); margin: 0; }
+.rev-card blockquote p::before { content: "«"; } .rev-card blockquote p::after { content: "»"; }
+.rev-card figcaption { color: var(--p-muted); font-size: 15px; }
+.rev-name { color: var(--p-ink); font-weight: 600; }
+@media (max-width: 899px) { .rev-score__n { font-size: 56px; } }
+@media (max-width: 899px) { .rev-actions { margin-bottom: var(--s-5); } }

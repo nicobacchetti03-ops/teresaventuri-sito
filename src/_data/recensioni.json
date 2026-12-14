@@ -1,0 +1,16 @@
+{
+  "attiva": true,
+  "titolo": "Dicono di me",
+  "voto_medio": 5,
+  "numero_recensioni": 1,
+  "link_scheda": "https://www.google.com/search?q=Teresa+Venturi+-+Naturopata",
+  "link_lascia_recensione": "",
+  "elenco": [
+    {
+      "nome": "Federica C.",
+      "stelle": 5,
+      "data": "2026-12-14",
+      "testo": "Teresa ha una conoscenza profonda ed e’ stata per me un grande supporto accompagnandomi con dolcezza e professionalità"
+    }
+  ]
+}

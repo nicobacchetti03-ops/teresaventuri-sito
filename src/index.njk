@@ -109,6 +109,32 @@ showBanner: true
     </div>
   </section>
 
+{% set rv = recensioni %}{% if rv.attiva and rv.elenco and rv.elenco.length %}
+  <section class="section" id="recensioni" aria-labelledby="recensioni-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-4 rev-summary">
+          <h2 id="recensioni-h">{{ rv.titolo or "Dicono di me" }}</h2>
+          <p class="rev-score"><span class="rev-score__n">{{ rv.voto_medio | num1 }}</span><span class="rev-stars" role="img" aria-label="{{ rv.voto_medio | num1 }} stelle su 5">{% for i in range(5) %}<span class="rev-star{% if i >= rv.voto_medio | round %} is-off{% endif %}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.5l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg></span>{% endfor %}</span></p>
+          <p class="rev-count">{{ rv.numero_recensioni }} {% if rv.numero_recensioni == 1 %}recensione{% else %}recensioni{% endif %} su Google</p>
+          <div class="btn-row rev-actions">
+            {% if rv.link_lascia_recensione %}<a class="btn btn--primary" href="{{ rv.link_lascia_recensione }}" target="_blank" rel="noopener">Lascia una recensione</a>{% endif %}
+            {% if rv.link_scheda %}<a class="btn btn--secondary" href="{{ rv.link_scheda }}" target="_blank" rel="noopener">Leggi tutte su Google</a>{% endif %}
+          </div>
+        </div>
+        <div class="span-7 start-6 rev-list">
+          {% for r in rv.elenco %}<figure class="rev-card">
+            <span class="rev-stars rev-stars--sm" role="img" aria-label="{{ r.stelle }} stelle su 5">{% for i in range(5) %}<span class="rev-star{% if i >= r.stelle %} is-off{% endif %}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.5l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg></span>{% endfor %}</span>
+            <blockquote><p>{{ r.testo }}</p></blockquote>
+            <figcaption><span class="rev-name">{{ r.nome }}</span>{% if r.data %} · <time datetime="{{ r.data }}">{{ r.data | revDate }}</time>{% endif %} · recensione Google</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
   <section class="section ground-surface" id="percorso" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="percorso-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
